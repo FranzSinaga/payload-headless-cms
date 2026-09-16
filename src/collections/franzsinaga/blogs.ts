@@ -12,7 +12,13 @@ export const Blogs: CollectionConfig = {
     singular: 'Blog',
   },
   access: {
-    read: () => true,
+    read: ({ req: { user } }) => {
+      if (user) {
+        return true
+      }
+
+      return { isPublished: { equals: true } }
+    },
   },
   fields: [
     {

@@ -1,107 +1,111 @@
-/* Hallmark · scope: payload-admin-theme · genre: modern-minimal · theme: custom (utilitarian CMS, playful type)
- * audience: editors of the franz-* and etta-* sites · use: find and edit content fast · tone: utilitarian with character
- * paper oklch(99.2% 0.002 255) · accent oklch(53% 0.14 255) slate-blue
- * glass: frosted chrome, sheets and cards over fixed soft blobs (hues 255 · 300 · 195)
- * type: Bricolage Grotesque (display) + Satoshi (body) + Space Mono (labels, code)
- * axes: light+dark / expressive-grotesk-sans / cool
- * One definition per ramp: Payload re-indexes base, success, error and warning for dark mode itself.
- * Retheme only — no component markup touched. Payload's rules live in @layer payload-default,
- * so the unlayered rules below win outright.
- * pre-emit critique: P4 H5 E5 S5 R4 V4
+/* Two-colour print — Payload admin theme
+ * audience: editors of the franz-* and etta-* sites · use: find and edit content fast
+ * Each site is printed in its own ink: Franz in riso blue, Margaretta in fluorescent
+ * pink, and anything both sites share (users, media, the dashboard, your account) in
+ * the purple the two inks make where they overprint. The ink shows up as the offset
+ * shadow under the content sheet, the chip beside a nav group, and the lift on a
+ * dashboard card — everything else is ink on paper.
+ * paper #F1F1EE · ink #1B1B22 · blue #3255A4 · pink #FF48B0 · overprint #321871
+ * type: Archivo only, two widths — condensed 900 for titles, normal width for the rest
+ * surfaces: solid paper and white sheets, 2px ink rules, hard offset shadows, no blur,
+ * square corners; a faint halftone dot screen on the canvas.
+ * Retheme only — no component markup touched. Payload's rules live in
+ * @layer payload-default, so the unlayered rules below win outright.
  */
 
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Space+Mono:wght@400;700&display=swap');
-@import url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap');
 
 :root {
+  /* ---- Inks ------------------------------------------------------------------ */
+  --cms-paper: oklch(95.7% 0.004 106);
+  --cms-sheet: oklch(100% 0 0);
+  --cms-ink: oklch(22.5% 0.014 285);
+  --cms-blue: oklch(46.7% 0.134 264);
+  --cms-pink: oklch(69.3% 0.236 350);
+  --cms-purple: oklch(30.9% 0.141 289);
+  --cms-highlight: oklch(87.8% 0.08 346);
+
+  /* The site a screen belongs to; see "Site inks" below. */
+  --cms-site-ink: var(--cms-purple);
+
   /* ---- Semantic tokens ------------------------------------------------------ */
-  /* The accent fill is held constant across modes: 53% lightness carries white
-     text at ~4.6:1 on either canvas. Everything else points at Payload's
-     elevation tokens so it follows the light/dark toggle for free. */
-  --cms-accent: oklch(53% 0.14 255);
-  --cms-accent-hover: oklch(47% 0.135 255);
-  --cms-on-accent: oklch(99.2% 0.002 255);
+  /* The accent fill is riso blue in both modes: 46.7% lightness carries white
+     text at ~7:1. Pink is never used for text on paper (≈2.9:1) — only for
+     fills, offsets and chips. */
+  --cms-accent: oklch(46.7% 0.134 264);
+  --cms-accent-hover: oklch(40% 0.125 264);
+  --cms-on-accent: oklch(100% 0 0);
 
+  --cms-text: var(--theme-text);
   --cms-muted: var(--theme-elevation-600);
-  --cms-sidebar-bg: var(--theme-elevation-50);
-  --cms-nav-hover: var(--theme-elevation-100);
+  --cms-rule: var(--cms-ink);
+  --cms-hairline: var(--theme-elevation-150);
+  --cms-hover: var(--theme-elevation-100);
 
-  --cms-shadow-sm: 0 1px 2px oklch(20% 0.01 255 / 0.06);
-  --cms-shadow-md: 0 2px 6px oklch(20% 0.01 255 / 0.08);
-  --cms-shadow-lift: 0 6px 16px -4px oklch(53% 0.14 255 / 0.22);
+  --cms-rule-w: 2px;
+  --cms-offset-l: 8px;
+  --cms-offset-m: 4px;
+  --cms-offset-s: 3px;
 
-  /* Dashboard card hover colour. Payload's success ramp is the accent and it
-     re-indexes for dark mode, so these stay legible in both: the tint stays a
-     step off the canvas, the title stays >= 4.3:1 against it. */
-  --cms-card-hover-bg: color-mix(in oklch, var(--theme-success-100) 65%, transparent);
-  --cms-card-hover-border: var(--theme-success-400);
-  --cms-card-hover-title: var(--theme-success-600);
   --cms-ease: cubic-bezier(0.2, 0, 0, 1);
   --cms-dur: 120ms;
-  --cms-dur-lift: 180ms;
 
-  /* Login photo panel — held constant across light/dark: the text sits on a
-     dark scrim over the photo, not on a theme surface. The base colour shows
-     while the image loads so the tagline is never white-on-white. */
-  --cms-login-photo: url('https://plus.unsplash.com/premium_photo-1682125139523-92d7def89cd1?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
-  --cms-photo-fallback: oklch(25% 0.012 255);
-  --cms-scrim-strong: oklch(12% 0.01 255 / 0.75);
-  --cms-scrim-soft: oklch(12% 0.01 255 / 0.4);
-  --cms-on-photo: oklch(97% 0.004 255);
-  --cms-on-photo-muted: oklch(92% 0.006 255 / 0.82);
-  --cms-photo-text-shadow: 0 1px 12px oklch(12% 0.01 255 / 0.5);
+  /* Halftone screen: one dot every 7px, drawn in ink at low strength. */
+  --cms-halftone: radial-gradient(
+    color-mix(in oklch, var(--cms-ink) 9%, transparent) 1px,
+    transparent 1.4px
+  );
+  --cms-halftone-size: 7px 7px;
 
-  /* ---- Base ramp — cool neutral, hue 255 ----------------------------------- */
-  /* Light mode reads 0 as canvas and 800 as body text (~13:1); dark mode reads
-     900 as canvas and 100 as body text. 150 is Payload's border colour for
-     cards, inputs and dividers — held at 90.5% so field boundaries are
-     visible without going heavy. 400 is placeholder/table-header grey, held at
-     55% to clear 4.5:1 on the canvas (Payload's stock grey does not). */
-  --color-base-0: oklch(99.2% 0.002 255);
-  --color-base-50: oklch(97.4% 0.003 255);
-  --color-base-100: oklch(95% 0.004 255);
-  --color-base-150: oklch(90.5% 0.006 255);
-  --color-base-200: oklch(86% 0.007 255);
-  --color-base-250: oklch(80.5% 0.008 255);
-  --color-base-300: oklch(73.5% 0.009 255);
-  --color-base-350: oklch(65% 0.01 255);
-  --color-base-400: oklch(55% 0.011 255);
-  --color-base-450: oklch(51% 0.012 255);
-  --color-base-500: oklch(47.5% 0.012 255);
-  --color-base-550: oklch(44% 0.012 255);
-  --color-base-600: oklch(40.5% 0.012 255);
-  --color-base-650: oklch(37% 0.012 255);
-  --color-base-700: oklch(33.5% 0.012 255);
-  --color-base-750: oklch(30% 0.012 255);
-  --color-base-800: oklch(25% 0.012 255);
-  --color-base-850: oklch(20.5% 0.011 255);
-  --color-base-900: oklch(17% 0.011 255);
-  --color-base-950: oklch(14% 0.01 255);
-  --color-base-1000: oklch(11.5% 0.01 255);
+  /* ---- Base ramp — ink neutral, hue 285 ------------------------------------- */
+  /* Light mode reads 0 as the sheet and 800 as body text (~13:1); dark mode reads
+     900 as the canvas and 100 as body text. 50 is the paper itself, a touch
+     warmer than the ramp, the way stock is warmer than ink. 150 is Payload's
+     border colour for inputs and dividers; 400 clears 4.5:1 on the sheet. */
+  --color-base-0: oklch(100% 0 0);
+  --color-base-50: oklch(95.7% 0.004 106);
+  --color-base-100: oklch(92.5% 0.005 285);
+  --color-base-150: oklch(88.5% 0.007 285);
+  --color-base-200: oklch(84% 0.008 285);
+  --color-base-250: oklch(78.5% 0.009 285);
+  --color-base-300: oklch(72% 0.01 285);
+  --color-base-350: oklch(64% 0.011 285);
+  --color-base-400: oklch(55% 0.012 285);
+  --color-base-450: oklch(50.5% 0.013 285);
+  --color-base-500: oklch(47% 0.014 285);
+  --color-base-550: oklch(43.5% 0.014 285);
+  --color-base-600: oklch(40% 0.014 285);
+  --color-base-650: oklch(36.5% 0.014 285);
+  --color-base-700: oklch(33% 0.014 285);
+  --color-base-750: oklch(29.5% 0.014 285);
+  --color-base-800: oklch(22.5% 0.014 285);
+  --color-base-850: oklch(20% 0.013 285);
+  --color-base-900: oklch(17% 0.012 285);
+  --color-base-950: oklch(14% 0.011 285);
+  --color-base-1000: oklch(11.5% 0.01 285);
 
-  /* ---- Accent ramp — slate-blue, hue 255 ----------------------------------- */
+  /* ---- Accent ramp — riso blue, hue 264 ------------------------------------- */
   /* Payload's "success" ramp is its accent: focus ring, links, selection,
-     active states. Chroma peaks at 0.14 — calm enough for an interface people
-     sit in all day. */
-  --color-success-50: oklch(97% 0.014 255);
-  --color-success-100: oklch(94.5% 0.028 255);
-  --color-success-150: oklch(90.5% 0.045 255);
-  --color-success-200: oklch(86% 0.065 255);
-  --color-success-250: oklch(80.5% 0.085 255);
-  --color-success-300: oklch(74.5% 0.105 255);
-  --color-success-350: oklch(68% 0.12 255);
-  --color-success-400: oklch(61% 0.135 255);
-  --color-success-450: oklch(57% 0.14 255);
-  --color-success-500: oklch(53% 0.14 255);
-  --color-success-550: oklch(49% 0.135 255);
-  --color-success-600: oklch(45% 0.125 255);
-  --color-success-650: oklch(41% 0.115 255);
-  --color-success-700: oklch(37% 0.1 255);
-  --color-success-750: oklch(32.5% 0.085 255);
-  --color-success-800: oklch(28% 0.07 255);
-  --color-success-850: oklch(23.5% 0.055 255);
-  --color-success-900: oklch(19% 0.04 255);
-  --color-success-950: oklch(15% 0.03 255);
+     active states. 500 is the ink itself. */
+  --color-success-50: oklch(97% 0.014 264);
+  --color-success-100: oklch(94.5% 0.028 264);
+  --color-success-150: oklch(90.5% 0.045 264);
+  --color-success-200: oklch(86% 0.062 264);
+  --color-success-250: oklch(80.5% 0.08 264);
+  --color-success-300: oklch(74% 0.1 264);
+  --color-success-350: oklch(67% 0.118 264);
+  --color-success-400: oklch(60% 0.13 264);
+  --color-success-450: oklch(53.5% 0.135 264);
+  --color-success-500: oklch(46.7% 0.134 264);
+  --color-success-550: oklch(43% 0.128 264);
+  --color-success-600: oklch(39.5% 0.12 264);
+  --color-success-650: oklch(36% 0.11 264);
+  --color-success-700: oklch(32.5% 0.098 264);
+  --color-success-750: oklch(29% 0.085 264);
+  --color-success-800: oklch(25.5% 0.072 264);
+  --color-success-850: oklch(22% 0.058 264);
+  --color-success-900: oklch(18.5% 0.045 264);
+  --color-success-950: oklch(15% 0.032 264);
 
   --color-blue-50: var(--color-success-50);
   --color-blue-100: var(--color-success-100);
@@ -124,7 +128,8 @@
   --color-blue-950: var(--color-success-950);
 
   /* ---- Error ramp — red, hue 27 ------------------------------------------- */
-  /* 500 carries validation text and error borders: ~4.7:1 on the canvas. */
+  /* Kept well away from the pink ink in hue and lightness, so a validation
+     error never reads as "Margaretta". 500 carries error text: ~4.7:1. */
   --color-error-50: oklch(97% 0.014 27);
   --color-error-100: oklch(94% 0.03 27);
   --color-error-150: oklch(90% 0.05 27);
@@ -168,129 +173,42 @@
   --color-warning-950: oklch(16% 0.035 70);
 
   /* ---- Type ------------------------------------------------------------------ */
-  /* Three voices, each with one job:
-     - Bricolage Grotesque — headings. Ink traps and a wide optical-size range
-       give titles personality without hurting legibility.
-     - Satoshi — everything you read and type in: fields, lists, nav, buttons.
-       Geometric and friendly, still crisp at 13–14px.
-     - Space Mono — two small places only: nav group labels and table column
-       headers, plus Payload's own code fields. */
-  --cms-font-display: 'Bricolage Grotesque', 'Satoshi', system-ui, sans-serif;
-  --font-body: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'Space Mono', 'SF Mono', Menlo, Consolas, monospace;
+  /* One family, two widths. Titles use Archivo squeezed to 62% at 900 — the
+     poster voice. Everything you read and type in stays at normal width.
+     Code fields get the system monospace; nothing else is mono. */
+  --cms-font-display: 'Archivo', system-ui, sans-serif;
+  --font-body: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --font-serif: var(--font-body);
 
-  --style-radius-s: 4px;
-  --style-radius-m: 6px;
-  --style-radius-l: 8px;
+  --style-radius-s: 0px;
+  --style-radius-m: 0px;
+  --style-radius-l: 0px;
 
-  /* Line icons used as CSS masks (tinted by background-color): house for the
-     breadcrumb home and the sidebar Home link, person for Profile. */
+  /* Line icons used as CSS masks (tinted by background-color). */
   --cms-icon-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5'/%3E%3Cpath d='M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5'/%3E%3C/svg%3E");
   --cms-icon-user: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E");
-  /* …and plus / pencil / trash for the list create, edit and delete actions. */
   --cms-icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14'/%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
   --cms-icon-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L18 10a2.83 2.83 0 0 0-4-4L4 16v4Z'/%3E%3Cpath d='m13.5 6.5 4 4'/%3E%3C/svg%3E");
   --cms-icon-trash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16'/%3E%3Cpath d='M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2'/%3E%3Cpath d='m6 7 1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12'/%3E%3Cpath d='M10 11v6M14 11v6'/%3E%3C/svg%3E");
   --cms-icon-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3.5 2'/%3E%3C/svg%3E");
   --cms-icon-compass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m15.6 8.4-2.2 5-5 2.2 2.2-5 5-2.2Z'/%3E%3C/svg%3E");
   --cms-icon-upload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4'/%3E%3Cpath d='m7.5 8.5 4.5-4.5 4.5 4.5'/%3E%3Cpath d='M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3'/%3E%3C/svg%3E");
-
-  /* ---- Glass ----------------------------------------------------------------- */
-  /* Frosted surfaces over a field of soft colour blobs (--cms-backdrop, pinned
-     behind the admin shell and the login screen).
-     - chrome: header bar and sidebar — the thinnest fill, blurred.
-     - sheet: content page, login card, dialogs — the most opaque fill, so long
-       forms stay easy to read.
-     - card: tables, dashboard items and the breadcrumb pill, which sit on other
-       glass; their edge is a dark hairline (line), since a white border
-       vanishes on a near-white sheet.
-     - tint: table header rows and hover wrappers — a faint wash toward text.
-     - nav-active: the current sidebar link — a brighter pane on the glass rail. */
-  --cms-glass-chrome: oklch(99.5% 0.002 255 / 0.6);
-  --cms-nav-active: oklch(100% 0 0 / 0.72);
-  --cms-glass-sheen: linear-gradient(
-    135deg,
-    oklch(100% 0 0 / 0.6),
-    oklch(100% 0 0 / 0.15) 55%,
-    transparent
-  );
-  --cms-glass-sheen-soft: linear-gradient(
-    135deg,
-    oklch(100% 0 0 / 0.18),
-    oklch(100% 0 0 / 0.05) 55%,
-    transparent
-  );
-  --cms-glass-rim:
-    inset 0 1px 0 oklch(100% 0 0 / 0.9),
-    inset 0 -1px 0 oklch(25% 0.02 255 / 0.07);
-  --cms-glass-sheet: oklch(99.5% 0.002 255 / 0.78);
-  --cms-glass-card: oklch(100% 0 0 / 0.55);
-  --cms-glass-tint: oklch(25% 0.02 255 / 0.04);
-  --cms-glass-border: oklch(100% 0 0 / 0.75);
-  --cms-glass-line: oklch(25% 0.02 255 / 0.1);
-  --cms-glass-shadow: 0 16px 40px -20px oklch(30% 0.05 255 / 0.35);
-  --cms-glass-blur: blur(32px) saturate(165%);
-  --cms-glass-row-hover: color-mix(in oklch, var(--theme-success-100) 45%, transparent);
-
-  --cms-blob-a: oklch(74% 0.13 255 / 0.5);
-  --cms-blob-b: oklch(76% 0.11 300 / 0.42);
-  --cms-blob-c: oklch(82% 0.09 195 / 0.42);
-  --cms-backdrop:
-    radial-gradient(55vmax 55vmax at 6% 0%, var(--cms-blob-a), transparent 78%),
-    radial-gradient(50vmax 50vmax at 100% 10%, var(--cms-blob-b), transparent 78%),
-    radial-gradient(60vmax 60vmax at 55% 105%, var(--cms-blob-c), transparent 78%);
 }
 
-/* Dark mode: smoky glass — fills turn translucent slate, edges become faint
-   light lines, and the blobs dim to a low glow. */
+/* Dark mode: the same job printed on black stock. Paper and ink swap; the inks
+   lift so an offset still reads against the dark canvas, and blue text moves up
+   the ramp (Payload re-indexes the ramps itself). The accent fill stays the
+   true riso blue (--cms-accent is not tied to --cms-blue), so white labels
+   keep their contrast. */
 html[data-theme='dark'] {
-  --cms-glass-chrome: oklch(21% 0.012 255 / 0.62);
-  --cms-nav-active: oklch(100% 0 0 / 0.09);
-  --cms-glass-sheen: linear-gradient(
-    135deg,
-    oklch(100% 0 0 / 0.1),
-    oklch(100% 0 0 / 0.025) 55%,
-    transparent
-  );
-  --cms-glass-sheen-soft: linear-gradient(
-    135deg,
-    oklch(100% 0 0 / 0.12),
-    oklch(100% 0 0 / 0.03) 55%,
-    transparent
-  );
-  --cms-glass-rim:
-    inset 0 1px 0 oklch(100% 0 0 / 0.11),
-    inset 0 -1px 0 oklch(0% 0 0 / 0.22);
-  --cms-glass-sheet: oklch(19% 0.012 255 / 0.8);
-  --cms-glass-card: oklch(100% 0 0 / 0.05);
-  --cms-glass-tint: oklch(100% 0 0 / 0.05);
-  --cms-glass-border: oklch(100% 0 0 / 0.13);
-  --cms-glass-line: oklch(100% 0 0 / 0.08);
-  --cms-glass-shadow: 0 16px 40px -20px oklch(0% 0 0 / 0.6);
-
-  --cms-blob-a: oklch(46% 0.13 255 / 0.5);
-  --cms-blob-b: oklch(42% 0.12 300 / 0.4);
-  --cms-blob-c: oklch(48% 0.08 195 / 0.3);
-}
-
-/* Reduced transparency: every glass surface goes solid and the blur is
-   dropped; the colour field stays as a quiet backdrop. */
-@media (prefers-reduced-transparency: reduce) {
-  :root,
-  html[data-theme='dark'] {
-    --cms-glass-chrome: var(--theme-elevation-0);
-    --cms-nav-active: var(--theme-elevation-150);
-    --cms-glass-sheen: none;
-    --cms-glass-sheen-soft: none;
-    --cms-glass-rim: inset 0 0 0 0 transparent;
-    --cms-glass-sheet: var(--theme-elevation-0);
-    --cms-glass-card: var(--theme-elevation-0);
-    --cms-glass-tint: var(--theme-elevation-50);
-    --cms-glass-border: var(--theme-border-color);
-    --cms-glass-line: var(--theme-border-color);
-    --cms-glass-blur: none;
-  }
+  --cms-paper: var(--color-base-900);
+  --cms-sheet: var(--color-base-850);
+  --cms-ink: oklch(93% 0.005 106);
+  --cms-blue: oklch(62% 0.13 264);
+  --cms-purple: oklch(58% 0.15 289);
+  --cms-highlight: oklch(40% 0.12 346);
+  --cms-halftone: radial-gradient(oklch(100% 0 0 / 0.05) 1px, transparent 1.4px);
 }
 
 body {
@@ -298,13 +216,38 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* The colour field behind the glass (admin shell and login), pinned to the
-   viewport so it holds still while the page scrolls; isolation keeps it above
-   each template's own fill. Below 1025px the admin's opaque content wrap
-   covers it. */
+/* ---- Site inks ------------------------------------------------------------- */
+/* Shared screens print in overprint purple (the :root default). A screen that
+   belongs to one site — its list view or its edit view — takes that site's ink,
+   and so does each nav group and dashboard group by the collections inside it.
+   Keyed on slug prefixes, the same ones CLAUDE.md asks every site to use:
+   a new site means one more pair of rules here, with its own ink. */
+.nav-group,
+.dashboard__group {
+  --cms-site-ink: var(--cms-purple);
+}
+
+.template-default:has([class*='collection-list--franz-'], [class*='collection-edit--franz-']),
+.nav-group:has([id^='nav-franz-']),
+.dashboard__group:has([id^='card-franz-']) {
+  --cms-site-ink: var(--cms-blue);
+}
+
+.template-default:has([class*='collection-list--etta-'], [class*='collection-edit--etta-']),
+.nav-group:has([id^='nav-etta-']),
+.dashboard__group:has([id^='card-etta-']) {
+  --cms-site-ink: var(--cms-pink);
+}
+
+/* ---- Paper ----------------------------------------------------------------- */
+/* The canvas behind the admin shell and the login screen: paper with a faint
+   halftone screen, pinned to the viewport so it holds still while the page
+   scrolls. The sticky header reuses the same screen with a fixed attachment,
+   so its dots register with the canvas behind it. */
 .template-default,
 .template-minimal {
   isolation: isolate;
+  background-color: var(--cms-paper);
 }
 
 :is(.template-default, .template-minimal)::before {
@@ -312,53 +255,30 @@ body {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background: var(--cms-backdrop);
+  background-image: var(--cms-halftone);
+  background-size: var(--cms-halftone-size);
   pointer-events: none;
 }
 
-/* ---- Content paper ------------------------------------------------------------ */
-/* On desktop the content area is a colour field and each view sits on a frosted
-   glass sheet, like a page in a word processor; the app header (breadcrumb,
-   account) is a glass bar above it.
+/* ---- Content sheet ---------------------------------------------------------- */
+/* On desktop each view is a white sheet on the paper, ruled in ink, with the
+   site's ink offset beneath it like a second colour pass.
    - Views pad their content with --gutter-h. Inside the sheet that gutter is
      reset to the sheet's own padding. The app header gets the sheet's outer
-     edge instead, so the breadcrumb pill and the account avatar line up with
-     the sheet's left and right borders.
+     edge instead, so the breadcrumb and the account avatar line up with the
+     sheet's left and right rules.
    - Most views render one root element. The document and account views render
      two siblings (.doc-header, then main.collection-edit), drawn as the top and
-     bottom of one sheet; the shadow has no upward reach, so no seam shows.
+     bottom of one sheet. The later sibling paints over the earlier one's
+     offset, so only the right-hand strip shows and it runs on unbroken.
    - No overflow clipping: doc controls and the edit sidebar are sticky.
    Scoped to the content wrap at ≥1025px; nav, drawers and small screens keep
    Payload's layout. The open nav's width is subtracted from the viewport. */
 @media (min-width: 1025px) {
-  /* Layout surfaces shared by the sidebar and the content sheet: the canvas
-     behind them, their corner radius and shadow. Set on .template-default
-     because the nav sits outside the content wrap. */
-  .template-default {
-    --cms-canvas: var(--theme-elevation-50);
-    --cms-panel-radius: 20px;
-
-    background-color: var(--cms-canvas);
-  }
-
-  /* Dark mode: the canvas sits below the panels, not above them. */
-  html[data-theme='dark'] .template-default {
-    --cms-canvas: var(--color-base-950);
-  }
-
-  /* Sidebar: full height and flush left, as Payload lays it out, but a frosted
-     panel whose bottom-right corner is rounded — the colour field shows in the
-     curve. The top-right corner stays square so it meets the glass header bar
-     without a gap. Payload's own overflow: hidden clips the scroll area to the
-     radius. */
   .template-default .nav {
-    background: var(--cms-glass-chrome);
+    background: var(--cms-paper);
     border: 0;
-    border-inline-end: 1px solid var(--cms-glass-border);
-    border-end-end-radius: var(--cms-panel-radius);
-    box-shadow: var(--cms-glass-shadow);
-    -webkit-backdrop-filter: var(--cms-glass-blur);
-    backdrop-filter: var(--cms-glass-blur);
+    border-inline-end: var(--cms-rule-w) solid var(--cms-rule);
   }
 
   .template-default__wrap {
@@ -373,7 +293,7 @@ body {
     );
     --gutter-h: var(--cms-gutter-content);
 
-    padding-bottom: 32px;
+    padding-bottom: 40px;
     background-color: transparent;
   }
 
@@ -386,11 +306,9 @@ body {
     --cms-nav-offset: var(--nav-width);
   }
 
-  /* Nav closed: the hamburger is not in the layout flow — it floats over the
-     first base(3) of the content area (.template-default__nav-toggler-wrapper
-     is sticky with height 0 and that width). The header's own gutter is smaller
-     than that here, so the breadcrumb pill would slide under it; start the
-     header content after the hamburger's column instead. */
+  /* Nav closed: the hamburger floats over the first base(3) of the content area
+     (.template-default__nav-toggler-wrapper is sticky with height 0), so start
+     the header content after the hamburger's column. */
   .template-default:not(.template-default--nav-open) .app-header__content {
     padding-inline-start: max(var(--gutter-h), calc(var(--base) * 3));
   }
@@ -399,33 +317,14 @@ body {
     --gutter-h: var(--cms-paper-pad);
 
     box-sizing: border-box;
-    width: calc(100% - 2 * var(--cms-paper-inset));
+    width: calc(100% - 2 * var(--cms-paper-inset) - var(--cms-offset-l));
     max-width: calc(var(--cms-content-max) + 2 * var(--cms-paper-pad));
     margin: 24px auto 0;
     padding-top: 24px;
-    /* The frost is painted by the ::before below, not by the sheet itself. */
     position: relative;
-    isolation: isolate;
-    background-color: transparent;
-    border: 1px solid var(--cms-glass-border);
-    border-radius: var(--cms-panel-radius);
-    box-shadow: var(--cms-glass-shadow);
-  }
-
-  /* A backdrop-filter on the sheet would make it the containing block for
-     Payload's fixed-position popups inside forms, so the fill and the blur sit
-     on a pseudo-element instead: z-index -1 inside the sheet's own stacking
-     context keeps it behind the view's content and in front of the colour
-     field, while the sheet stays a plain positioned box. */
-  .template-default__wrap > :not(.app-header)::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    border-radius: inherit;
-    background-color: var(--cms-glass-sheet);
-    -webkit-backdrop-filter: var(--cms-glass-blur);
-    backdrop-filter: var(--cms-glass-blur);
+    background-color: var(--cms-sheet);
+    border: var(--cms-rule-w) solid var(--cms-rule);
+    box-shadow: var(--cms-offset-l) var(--cms-offset-l) 0 var(--cms-site-ink);
   }
 
   .template-default__wrap > .collection-list {
@@ -435,9 +334,6 @@ body {
   /* Document and account views: .doc-header is the top of the sheet… */
   .template-default__wrap > .doc-header {
     border-bottom: 0;
-    border-end-start-radius: 0;
-    border-end-end-radius: 0;
-    box-shadow: none;
   }
 
   /* …and whatever view follows it is the rest: the edit form, but also the API
@@ -447,8 +343,6 @@ body {
     margin-top: 0;
     padding-top: 0;
     border-top: 0;
-    border-start-start-radius: 0;
-    border-start-end-radius: 0;
   }
 }
 
@@ -461,15 +355,13 @@ body {
 }
 
 /* ---- Sticky app header --------------------------------------------------------- */
-/* The app header (breadcrumb pill + account avatar) stays pinned while the page
-   scrolls. Its background layer — transparent by default — becomes a frosted
-   glass bar, so content scrolling underneath blurs out behind the breadcrumb.
-   Payload's other in-page sticky elements assume they stick to the very top, so
-   each is pushed down by the header's height: the document Save bar, the API
-   view's toolbar, and (on desktop, when the sidebar isn't stacked) the document
-   sidebar and live preview, whose viewport-height calc shrinks to match.
-   Scoped to the content wrap: drawers scroll in their own container and keep
-   Payload's offsets. */
+/* The app header (breadcrumb + account) stays pinned while the page scrolls, on
+   a solid paper bar with an ink rule under it. Payload's other in-page sticky
+   elements assume they stick to the very top, so each is pushed down by the
+   header's height: the document Save bar, the API view's toolbar, and (on
+   desktop, when the sidebar isn't stacked) the document sidebar and live
+   preview, whose viewport-height calc shrinks to match. Scoped to the content
+   wrap: drawers scroll in their own container and keep Payload's offsets. */
 .template-default__wrap > .app-header {
   position: sticky;
   top: 0;
@@ -477,10 +369,11 @@ body {
 
 .template-default__wrap > .app-header .app-header__bg {
   opacity: 1;
-  background: var(--cms-glass-chrome);
-  border-bottom: 1px solid var(--cms-glass-border);
-  -webkit-backdrop-filter: var(--cms-glass-blur);
-  backdrop-filter: var(--cms-glass-blur);
+  background-color: var(--cms-paper);
+  background-image: var(--cms-halftone);
+  background-size: var(--cms-halftone-size);
+  background-attachment: fixed;
+  border-bottom: var(--cms-rule-w) solid var(--cms-rule);
 }
 
 .template-default__wrap .doc-controls,
@@ -493,53 +386,45 @@ body {
 }
 
 @media (min-width: 1025px) {
-  .template-default__wrap .document-fields:not(.document-fields--force-sidebar-wrap) .document-fields__sidebar-wrap,
+  .template-default__wrap
+    .document-fields:not(.document-fields--force-sidebar-wrap)
+    .document-fields__sidebar-wrap,
   .template-default__wrap .live-preview-window {
     top: calc(var(--app-header-height) + var(--doc-controls-height));
   }
 
-  .template-default__wrap .document-fields:not(.document-fields--force-sidebar-wrap) .document-fields__sidebar-wrap {
+  .template-default__wrap
+    .document-fields:not(.document-fields--force-sidebar-wrap)
+    .document-fields__sidebar-wrap {
     height: calc(100vh - var(--app-header-height) - var(--doc-controls-height));
   }
 }
 
 /* ---- Account avatar ------------------------------------------------------------ */
-/* Top right of the app header. Payload draws it as a 25px SVG whose own circle is
-   the background — a flat grey disc. The circle is dropped and the link around it
-   becomes a round glass chip instead, so the avatar matches the buttons and the
-   breadcrumb pill beside it; what is left of the SVG is the silhouette, which the
-   chip tints. Payload's own hover and active fills are on the SVG parts and are
-   overridden here for the same reason.
+/* Top right of the app header. Payload draws a 25px SVG whose own circle is the
+   background; the circle is dropped and the link becomes a square blue chip with
+   a pink offset, the silhouette printed in white on it.
    Payload draws the focus ring as an inset ::after border (the header clips
-   overflow), so that follows the chip's corner. */
+   overflow), which follows the square chip as is. */
 .app-header__account {
   display: grid;
   place-items: center;
-  /* A flex item in the header row, so its 32px width is only a basis: add
-     anything to the row (the clock) and the default flex-shrink squashes the
-     circle into an oval while the height holds. */
+  /* A flex item in the header row: without flex: none, anything added to the
+     row (the clock) would squash the square into a rectangle. */
   flex: none;
   width: 32px;
   height: 32px;
-  border-radius: 999px;
-  background-color: var(--cms-glass-card);
-  background-image: var(--cms-glass-sheen);
-  border: 1px solid var(--cms-glass-line);
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-sm);
+  margin-inline-end: var(--cms-offset-s);
+  background-color: var(--cms-accent);
+  box-shadow: var(--cms-offset-s) var(--cms-offset-s) 0 var(--cms-pink);
   transition:
-    background-color var(--cms-dur) var(--cms-ease),
-    border-color var(--cms-dur) var(--cms-ease),
+    transform var(--cms-dur) var(--cms-ease),
     box-shadow var(--cms-dur) var(--cms-ease);
 }
 
 .app-header__account:hover {
-  background-color: var(--cms-nav-active);
-  border-color: var(--theme-elevation-200);
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-md);
-}
-
-.app-header__account:focus-visible::after {
-  border-radius: 999px;
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--cms-pink);
 }
 
 .app-header__account .graphic-account__bg {
@@ -549,29 +434,21 @@ body {
 
 .app-header__account .graphic-account__head,
 .app-header__account .graphic-account__body {
-  fill: var(--cms-muted);
-  transition: fill var(--cms-dur) var(--cms-ease);
-}
-
-.app-header__account:hover .graphic-account__head,
-.app-header__account:hover .graphic-account__body {
-  fill: var(--theme-text);
+  fill: var(--cms-on-accent);
 }
 
 /* ---- Header clock -------------------------------------------------------------- */
 /* src/components/HeaderClock, registered as admin.components.actions — Payload
-   renders those into .app-header__actions, which sits immediately left of the
-   account link. The mono label voice, so it reads as chrome rather than content,
-   tabular figures so the minute flip does not shift the digits, and a clock
-   glyph masked in currentColor like the nav and action icons. */
+   renders those into .app-header__actions, immediately left of the account
+   link. Tabular figures so the minute flip does not shift the digits, and a
+   clock glyph masked in currentColor like the nav and action icons. */
 .header-clock {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.04em;
   color: var(--cms-muted);
   white-space: nowrap;
 }
@@ -591,26 +468,20 @@ body {
    and after every step (each step is a Fragment, so no wrapper), ending in
    .step-nav__last. Separators are therefore always the even children — their
    "/" is hidden and a thin chevron drawn instead. The Payload logo in the home
-   item becomes a house glyph, masked and tinted by currentColor. Links are soft
-   pills; focus rings sit inside them because the header clips overflow.
-   The trail's own pill is glass in its own right: it refracts what is behind the
-   header bar rather than only sitting on it, with the shared sheen and rim. */
+   item becomes a house glyph, masked and tinted by currentColor. The trail sits
+   in one white box ruled in ink; focus rings sit inside it because the header
+   clips overflow. */
 .step-nav {
   gap: 2px;
   width: max-content;
-  padding: 5px 8px;
+  padding: 3px;
   font-size: 14px;
-  background-color: var(--cms-glass-card);
-  background-image: var(--cms-glass-sheen);
-  border: 1px solid var(--cms-glass-line);
-  border-radius: 999px;
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-sm);
-  -webkit-backdrop-filter: var(--cms-glass-blur);
-  backdrop-filter: var(--cms-glass-blur);
+  background-color: var(--cms-sheet);
+  border: var(--cms-rule-w) solid var(--cms-rule);
 }
 
-/* The whole trail sits in one pill, so Payload's right-edge fade would cut
-   across its rounded end — the wrapper still scrolls if the trail is long. */
+/* The trail sits in one box, so Payload's right-edge fade would cut across its
+   rule — the wrapper still scrolls if the trail is long. */
 .step-nav::after {
   content: none;
 }
@@ -619,9 +490,8 @@ body {
 .step-nav__last {
   display: flex;
   align-items: center;
-  padding: 4px 14px;
+  padding: 4px 12px;
   line-height: 20px;
-  border-radius: 999px;
 }
 
 .step-nav a {
@@ -635,8 +505,8 @@ body {
 .step-nav a:hover,
 .step-nav a:focus-visible {
   text-decoration: none;
-  color: var(--theme-text);
-  background: var(--cms-glass-tint);
+  color: var(--cms-text);
+  background: var(--cms-hover);
 }
 
 .step-nav a:focus-visible {
@@ -645,8 +515,8 @@ body {
 }
 
 .step-nav__last {
-  font-weight: 600;
-  color: var(--theme-text);
+  font-weight: 700;
+  color: var(--cms-text);
 }
 
 .step-nav span {
@@ -671,8 +541,8 @@ body {
   left: 50%;
   width: 5px;
   height: 5px;
-  border-top: 1.5px solid currentColor;
-  border-right: 1.5px solid currentColor;
+  border-top: 2px solid currentColor;
+  border-right: 2px solid currentColor;
   transform: translate(-65%, -50%) rotate(45deg);
 }
 
@@ -709,87 +579,96 @@ body {
 }
 
 /* ---- Headings --------------------------------------------------------------- */
-/* Roman only — weight and tight tracking carry the emphasis. */
+/* The poster voice: condensed, black weight, tight leading. Roman only. */
 .dashboard__label,
 .list-header__title,
-.render-title {
+.render-title,
+.drawer__header__title,
+.doc-drawer__header-text,
+.drawer-action-header__title,
+.bulk-upload--drawer-header h2,
+.confirmation-modal__content h1 {
   font-family: var(--cms-font-display);
+  font-stretch: 62%;
   font-style: normal;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.005em;
   overflow-wrap: anywhere;
   min-width: 0;
 }
 
 .card__title {
-  font-family: var(--cms-font-display);
   font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 700;
 }
 
 .field-label {
   font-size: 13px;
-  font-weight: 500;
-  color: var(--theme-text);
+  font-weight: 600;
+  color: var(--cms-text);
 }
 
-/* The mono label voice — small, uppercase, a little typewritten. */
+/* Small labels: sentence case at 13px bold, never shouted in caps. */
 .nav-group__toggle,
 .table thead th {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--cms-muted);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--cms-text);
 }
 
 /* ---- Buttons ---------------------------------------------------------------- */
-/* Primary is the one accent fill on a screen (Save, Publish, Create new).
-   Secondary is glass: no fill, a quiet ring instead of Payload's heavy ink one.
-   Both carry the panel rim — lit along the top edge, shaded along the bottom —
-   and a sheen over the fill. Filled styles take the soft sheen: the full one is
-   a 0.6 white at the top-left, which would wash the accent out and drop the
-   contrast under the label. The bare styles (none, subtle, tab, transparent,
-   icon-label) are left flat; a sheen on a text button is only noise. */
+/* Primary is the one blue fill on a screen (Save, Publish, Create new), printed
+   with a pink offset. It presses into its offset: hover takes it 1px in, the
+   press takes it all the way, so the click lands somewhere physical.
+   Secondary is a white button ruled in ink. The bare styles (none, subtle, tab,
+   transparent, icon-label) are left as Payload draws them. */
 .btn--style-primary {
   --bg-color: var(--cms-accent);
   --color: var(--cms-on-accent);
-  --hover-bg: var(--cms-accent-hover);
+  --hover-bg: var(--cms-accent);
   --hover-color: var(--cms-on-accent);
-  --box-shadow: var(--cms-glass-rim);
-  --hover-box-shadow: var(--cms-glass-rim);
-
-  background-image: var(--cms-glass-sheen-soft);
+  --box-shadow: var(--cms-offset-s) var(--cms-offset-s) 0 var(--cms-pink);
+  --hover-box-shadow: 2px 2px 0 var(--cms-pink);
 }
 
 .btn--style-error {
-  --box-shadow: var(--cms-glass-rim);
-  --hover-box-shadow: var(--cms-glass-rim);
-
-  background-image: var(--cms-glass-sheen-soft);
+  --box-shadow: var(--cms-offset-s) var(--cms-offset-s) 0 var(--cms-ink);
+  --hover-box-shadow: 2px 2px 0 var(--cms-ink);
 }
 
 .btn--style-secondary {
-  --bg-color: transparent;
-  --color: var(--theme-text);
-  --box-shadow: var(--cms-glass-rim), inset 0 0 0 1px var(--theme-elevation-200);
-  --hover-bg: var(--cms-glass-tint);
-  --hover-color: var(--theme-text);
-  --hover-box-shadow: var(--cms-glass-rim), inset 0 0 0 1px var(--theme-elevation-300);
+  --bg-color: var(--cms-sheet);
+  --color: var(--cms-text);
+  --box-shadow: inset 0 0 0 var(--cms-rule-w) var(--cms-rule);
+  --hover-bg: var(--cms-hover);
+  --hover-color: var(--cms-text);
+  --hover-box-shadow: inset 0 0 0 var(--cms-rule-w) var(--cms-rule);
+}
 
-  background-image: var(--cms-glass-sheen);
+:is(.btn--style-primary, .btn--style-error) {
+  transition:
+    transform var(--cms-dur) var(--cms-ease),
+    box-shadow var(--cms-dur) var(--cms-ease);
+}
+
+:is(.btn--style-primary, .btn--style-error):not(.btn--disabled):hover {
+  transform: translate(1px, 1px);
+}
+
+:is(.btn--style-primary, .btn--style-error):not(.btn--disabled):active {
+  transform: translate(var(--cms-offset-s), var(--cms-offset-s));
+  box-shadow: none;
 }
 
 .btn__label {
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* ---- Tables ------------------------------------------------------------------ */
-/* Every Payload table (list views and relationship fields): divider rows
-   instead of zebra stripes, and a hover row. Separate borders with no spacing
-   keep header backgrounds continuous and let a card clip its corners. */
+/* Every Payload table (list views and relationship fields): hairline rows
+   instead of zebra stripes, an ink rule under the header, and a paper hover
+   row. Separate borders with no spacing keep header backgrounds continuous. */
 .table table {
   border-collapse: separate;
   border-spacing: 0;
@@ -798,7 +677,7 @@ body {
 .table thead th {
   white-space: nowrap;
   vertical-align: middle;
-  border-bottom: 1px solid var(--cms-glass-line);
+  border-bottom: var(--cms-rule-w) solid var(--cms-rule);
 }
 
 .table tbody tr:nth-child(odd) {
@@ -807,7 +686,7 @@ body {
 
 .table tbody td {
   vertical-align: middle;
-  border-bottom: 1px solid var(--cms-glass-line);
+  border-bottom: 1px solid var(--cms-hairline);
 }
 
 .table tbody tr:last-child td {
@@ -819,27 +698,19 @@ body {
 }
 
 .table tbody tr:hover {
-  background: var(--cms-glass-tint);
+  background: var(--cms-paper);
 }
 
-/* List views (collections, folders, versions): the table is a rounded glass card
-   in the content column, with the sheen and rim the other panels carry. Payload
-   stretches these tables past the gutter to the page edge (negative left, extra
-   width, padding and an ::after spacer); that bleed is undone. Payload's
-   overflow: auto stays, for horizontal scroll, and also clips the header
-   background to the card's corners — the sheen is painted on the card itself,
-   which does not scroll with it.
-   No backdrop-filter: the card sits on the content sheet, which is already a
-   blurred surface, so a nested blur would only sample the sheet's own fill. */
+/* List views (collections, folders, versions): the table is a box ruled in ink
+   in the content column. Payload stretches these tables past the gutter to the
+   page edge (negative left, extra width, padding and an ::after spacer); that
+   bleed is undone. Payload's overflow: auto stays, for horizontal scroll. */
 :is(.collection-list, .collection-folder-list, .folder-list, .versions) .table {
   left: 0;
   width: 100%;
   padding-left: 0;
-  background-color: var(--cms-glass-card);
-  background-image: var(--cms-glass-sheen);
-  border: 1px solid var(--cms-glass-line);
-  border-radius: 12px;
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-sm);
+  background-color: var(--cms-sheet);
+  border: var(--cms-rule-w) solid var(--cms-rule);
 }
 
 :is(.collection-list, .collection-folder-list, .folder-list, .versions) .table::after {
@@ -848,123 +719,99 @@ body {
 
 :is(.collection-list, .collection-folder-list, .folder-list, .versions) .table thead th {
   padding-block: 10px;
-  background: var(--cms-glass-tint);
+  background: var(--cms-paper);
 }
 
 :is(.collection-list, .collection-folder-list, .folder-list, .versions) .table tbody td {
   padding-block: 12px;
 }
 
-:is(.collection-list, .collection-folder-list, .folder-list, .versions) .table tbody tr:hover {
-  background: var(--cms-glass-row-hover);
-}
-
 /* The first column opens the document: a bold title rather than an underlined
-   link, underlined in the accent on hover and keyboard focus. */
+   link, underlined on hover and keyboard focus. */
 .default-cell__first-cell {
-  font-weight: 600;
-  color: var(--theme-text);
+  font-weight: 700;
+  color: var(--cms-text);
   text-decoration: none;
 }
 
 .default-cell__first-cell:hover,
 .default-cell__first-cell:focus-visible {
-  color: var(--cms-card-hover-title);
+  color: var(--cms-text);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
-/* ---- Dashboard cards ---------------------------------------------------------- */
+/* ---- Dashboard ---------------------------------------------------------------- */
+/* Each group's title carries its site's ink as a square chip, and its cards
+   lift off the sheet onto that ink on hover or keyboard focus, then press back
+   down. Transform only — no layout moves. */
+.dashboard__label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard__label::before {
+  content: '';
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  background: var(--cms-site-ink);
+}
+
 .dashboard__card-list {
   gap: 12px;
 }
 
 .card {
-  background: var(--cms-glass-card);
-  border-color: var(--cms-glass-line);
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-sm);
-  transition:
-    border-color var(--cms-dur) var(--cms-ease),
-    box-shadow var(--cms-dur) var(--cms-ease);
+  background: var(--cms-sheet);
+  border: var(--cms-rule-w) solid var(--cms-rule);
+  box-shadow: none;
 }
 
 .card--has-onclick:hover {
-  background: var(--cms-glass-card);
-  border-color: var(--theme-elevation-250);
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-md);
+  background: var(--cms-sheet);
+  border-color: var(--cms-rule);
 }
 
-/* Dashboard items lift 2px on hover (and on keyboard focus), then settle back
-   under the press so the click feels physical. Transform only — no layout. */
 .dashboard__card-list .card {
   transition:
-    transform var(--cms-dur-lift) var(--cms-ease),
-    background-color var(--cms-dur-lift) var(--cms-ease),
-    border-color var(--cms-dur) var(--cms-ease),
-    box-shadow var(--cms-dur-lift) var(--cms-ease);
-}
-
-.dashboard__card-list .card__title {
-  transition: color var(--cms-dur-lift) var(--cms-ease);
+    transform var(--cms-dur) var(--cms-ease),
+    box-shadow var(--cms-dur) var(--cms-ease);
 }
 
 .dashboard__card-list .card--has-onclick:hover,
 .dashboard__card-list .card--has-onclick:focus-within {
-  transform: translateY(-2px);
-  background: var(--cms-card-hover-bg);
-  border-color: var(--cms-card-hover-border);
-  box-shadow: var(--cms-shadow-lift);
-}
-
-.dashboard__card-list .card--has-onclick:hover .card__title,
-.dashboard__card-list .card--has-onclick:focus-within .card__title {
-  color: var(--cms-card-hover-title);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--cms-offset-m) var(--cms-offset-m) 0 var(--cms-site-ink);
 }
 
 .dashboard__card-list .card--has-onclick:active {
-  transform: translateY(0);
-  box-shadow: var(--cms-shadow-sm);
+  transform: none;
+  box-shadow: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .dashboard__card-list .card--has-onclick:hover,
-  .dashboard__card-list .card--has-onclick:focus-within,
-  .dashboard__card-list .card--has-onclick:active {
+  .dashboard__card-list .card--has-onclick:focus-within {
     transform: none;
   }
 }
 
 /* ---- Sidebar ------------------------------------------------------------------ */
-/* A tinted rail so navigation reads apart from the working area; compact
-   14px rows instead of Payload's 17.5px list; the current route gets a filled
-   row plus a thin accent bar. px, not Payload's base() — that Sass function
-   lives in vars.scss, which this file does not @import. */
+/* Paper rail with an ink rule; compact 14px rows instead of Payload's 17.5px
+   list; the current route is printed solid in ink. px, not Payload's base() —
+   that Sass function lives in vars.scss, which this file does not @import. */
 .nav {
-  background: var(--cms-sidebar-bg);
-  border-inline-end: 1px solid var(--theme-border-color);
+  background: var(--cms-paper);
+  border-inline-end: var(--cms-rule-w) solid var(--cms-rule);
 }
 
-/* Hovering a group (or tabbing into it) wraps its toggle and items in one soft
-   container. The padding and a transparent border are always reserved, and
-   cancelled by negative margins, so only colour changes on hover — nothing in
-   the group moves. */
 .nav-group {
   box-sizing: border-box;
-  width: calc(100% + 16px);
-  margin-inline: -8px;
-  margin-bottom: 12px;
-  padding: 6px 8px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  transition:
-    background-color var(--cms-dur) var(--cms-ease),
-    border-color var(--cms-dur) var(--cms-ease);
-}
-
-.nav-group:hover,
-.nav-group:focus-within {
-  background: var(--cms-glass-tint);
-  border-color: var(--cms-glass-line);
+  width: 100%;
+  margin-bottom: 16px;
 }
 
 /* Home (dashboard) and Profile (account) links above the collection groups
@@ -972,25 +819,21 @@ body {
    Payload's nav__link markup, so row, hover and active styles below apply. */
 .nav-home {
   width: 100%;
-  margin-bottom: 12px;
-  padding-bottom: 12px;
-  /* Hairline that separates the general links from the collection groups. */
-  border-bottom: 1px solid var(--theme-border-color);
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: var(--cms-rule-w) solid var(--cms-rule);
 }
 
-/* Each link leads with a 16px line icon (house, person) drawn as a mask, like
-   the breadcrumb home glyph — muted until the row is hovered, focused or
-   current. */
+/* Each link leads with a 16px line icon (house, person) drawn as a mask. */
 .nav-home .nav__link::before {
   content: '';
   flex: none;
   width: 16px;
   height: 16px;
   margin-inline-end: 12px;
-  background-color: var(--cms-muted);
+  background-color: currentColor;
   -webkit-mask: var(--cms-nav-icon) center / contain no-repeat;
   mask: var(--cms-nav-icon) center / contain no-repeat;
-  transition: background-color var(--cms-dur) var(--cms-ease);
 }
 
 #nav-home {
@@ -1001,55 +844,42 @@ body {
   --cms-nav-icon: var(--cms-icon-user);
 }
 
-.nav-home .nav__link:is(:hover, :focus-visible, :has(.nav__link-indicator))::before {
-  background-color: var(--theme-text);
-}
-
 .nav-group__toggle {
   align-items: center;
   gap: 10px;
   margin-bottom: 4px;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--theme-text);
 }
 
 .nav-group__toggle:hover,
 .nav-group__toggle:focus-visible {
-  color: var(--cms-card-hover-title);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* Active group — the collection you're on lives inside it. Payload only
-   renders .nav__link-indicator in the selected link, and AnimateHeight keeps
-   collapsed children in the DOM (display: none), so a closed group is marked
-   too. */
-.nav-group:has(.nav__link-indicator) .nav-group__toggle {
-  color: var(--cms-card-hover-title);
-}
-
-.nav-group:has(.nav__link-indicator) .nav-group__label::after {
-  background: var(--cms-card-hover-border);
-}
-
-.nav-group:has(.nav__link-indicator) .nav-group__toggle .stroke {
-  stroke: var(--cms-card-hover-title);
-}
-
-/* Label, then a hairline running out to the chevron. .nav-group__label is a
-   real element in Payload's markup, so the line is a flex sibling of the text. */
+/* Label: the site's ink chip, the text, then a hairline running out to the
+   chevron. .nav-group__label is a real element in Payload's markup, so the chip
+   and the line are flex siblings of the text. */
 .nav-group__label {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex: 1;
   min-width: 0;
+}
+
+.nav-group__label::before {
+  content: '';
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: var(--cms-site-ink);
 }
 
 .nav-group__label::after {
   content: '';
   flex: 1;
   height: 1px;
-  background: var(--theme-border-color);
+  background: var(--cms-hairline);
 }
 
 /* Payload nudges the chevron up 4px for align-items: flex-start; the toggle is
@@ -1065,54 +895,39 @@ body {
   padding-inline: 10px;
   margin-inline: -10px;
   width: calc(100% + 20px);
-  border-radius: var(--style-radius-m);
   white-space: nowrap;
-  transition: background var(--cms-dur) var(--cms-ease);
+  transition: background-color var(--cms-dur) var(--cms-ease);
 }
 
-/* Hover is excluded on the current link: its selector is heavier than the active
-   pane's, so a plain `background` there would drop the sheen and the fill on
-   hover — and the page you are already on needs no hover feedback. */
 a.nav__link:hover,
 a.nav__link:focus-visible {
   text-decoration: none;
 }
 
 a.nav__link:is(:hover, :focus-visible):not(.active, :has(.nav__link-indicator)) {
-  background: var(--cms-nav-hover);
+  background: var(--cms-hover);
 }
 
-/* Current link: a frosted pane lit from the top-left. Everything is drawn inside
-   the box — the group's AnimateHeight wrapper clips anything outside, so the
-   depth comes from an inset rim (bright top edge, shaded bottom, hairline all
-   round) and a diagonal sheen over the fill rather than a drop shadow. A
-   backdrop-filter here would buy nothing: the nav is already a blurred surface,
-   so a nested blur would only sample the nav's own flat fill. */
+/* Current link: solid ink, paper text. Payload's indicator bar is redundant on
+   a filled row, except in a group, where it marks the branch (below). */
 .nav__link.active,
 .nav__link:has(.nav__link-indicator) {
-  background-color: var(--cms-nav-active);
-  background-image: var(--cms-glass-sheen);
-  box-shadow: var(--cms-glass-rim), inset 0 0 0 1px var(--cms-glass-line);
-  font-weight: 500;
+  background-color: var(--cms-ink);
+  color: var(--cms-paper);
+  font-weight: 600;
 }
 
 .nav__link-indicator {
-  inset-inline-start: 0;
-  top: 50%;
-  height: 16px;
-  transform: translateY(-50%);
-  border-radius: 0 2px 2px 0;
-  background: var(--cms-accent);
+  display: none;
 }
 
 /* Tree lines for an open group. Content is indented; each link draws its own
    vertical segment (::before) and a short horizontal branch (::after), and the
    last link's segment stops at its midpoint so the tree ends in └. Everything
-   stays inside the group's content box — Payload wraps it in an
-   AnimateHeight container that clips overflow. Rows don't bleed past the
-   edges here for the same reason. */
+   stays inside the group's content box — Payload wraps it in an AnimateHeight
+   container that clips overflow. */
 .nav-group__content {
-  margin-inline-start: 4px;
+  margin-inline-start: 5px;
   padding-inline-start: 12px;
 }
 
@@ -1131,13 +946,13 @@ a.nav__link:is(:hover, :focus-visible):not(.active, :has(.nav__link-indicator)) 
   content: '';
   position: absolute;
   inset-inline-start: -12px;
-  background: var(--theme-border-color);
+  background: var(--cms-hairline);
   pointer-events: none;
 }
 
 .nav-group__content > .nav__link::before {
   inset-block: 0;
-  width: 1px;
+  width: 2px;
 }
 
 .nav-group__content > .nav__link:last-child::before {
@@ -1146,21 +961,13 @@ a.nav__link:is(:hover, :focus-visible):not(.active, :has(.nav__link-indicator)) 
 
 .nav-group__content > .nav__link::after {
   top: 50%;
-  width: 8px;
-  height: 1px;
+  width: 10px;
+  height: 2px;
 }
 
-/* The current collection lights its branch: the accent bar sits on the tree
-   line and the horizontal tick takes the accent too. */
-.nav-group__content .nav__link-indicator {
-  inset-inline-start: -13px;
-  width: 3px;
-  height: 20px;
-  border-radius: 2px;
-}
-
+/* The current collection prints its branch in the site's ink. */
 .nav-group__content > .nav__link:has(.nav__link-indicator)::after {
-  background: var(--cms-accent);
+  background: var(--cms-site-ink);
 }
 
 /* Logout — a full-width button with icon and label at the bottom of the
@@ -1175,11 +982,8 @@ a.nav__link:is(:hover, :focus-visible):not(.active, :has(.nav__link-indicator)) 
   padding-bottom: 16px;
 }
 
-/* The secondary button's glass, in a custom component's clothes: no fill, the
-   sheen, the rim and a quiet ring. Hover tints rather than greys, and adds the
-   soft shadow; press drops the shadow. Colour is unchanged — it stays the plain
-   text colour, not a destructive red. Every state sets background-color rather
-   than the shorthand, so the sheen survives them. */
+/* The secondary button in a custom component's clothes: white, ruled in ink.
+   It stays the plain text colour, not a destructive red. */
 .logout-button {
   display: flex;
   align-items: center;
@@ -1189,33 +993,20 @@ a.nav__link:is(:hover, :focus-visible):not(.active, :has(.nav__link-indicator)) 
   width: 100%;
   padding: 8px 12px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 20px;
   white-space: nowrap;
   text-decoration: none;
-  color: var(--theme-text);
-  background-color: transparent;
-  background-image: var(--cms-glass-sheen);
-  border: 1px solid var(--theme-elevation-200);
-  border-radius: var(--style-radius-m);
-  box-shadow: var(--cms-glass-rim);
-  transition:
-    background-color var(--cms-dur) var(--cms-ease),
-    border-color var(--cms-dur) var(--cms-ease),
-    box-shadow var(--cms-dur) var(--cms-ease);
+  color: var(--cms-text);
+  background-color: var(--cms-sheet);
+  border: var(--cms-rule-w) solid var(--cms-rule);
+  transition: background-color var(--cms-dur) var(--cms-ease);
 }
 
 .logout-button:hover {
   text-decoration: none;
-  color: var(--theme-text);
-  background-color: var(--cms-glass-tint);
-  border-color: var(--theme-elevation-300);
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-sm);
-}
-
-.logout-button:active {
-  background-color: var(--cms-nav-hover);
-  box-shadow: var(--cms-glass-rim);
+  color: var(--cms-text);
+  background-color: var(--cms-hover);
 }
 
 .logout-button:focus-visible {
@@ -1230,23 +1021,16 @@ a.nav__link:is(:hover, :focus-visible):not(.active, :has(.nav__link-indicator)) 
 }
 
 /* ---- Login -------------------------------------------------------------------- */
-/* A frosted card over the colour field, with the photo panel beside it from
-   tablet landscape up. :has() scopes the card rules to the login route;
-   forgot/reset-password share the shell and colour field but not .login__brand. */
-.template-minimal {
-  background: var(--theme-elevation-50);
-}
-
+/* A white card ruled in ink with a purple offset, and from tablet landscape up a
+   blue halftone panel beside it. :has() scopes the card rules to the login
+   route; forgot/reset-password share the paper but not .login__brand. */
 .template-minimal:has(.login__brand) {
   .template-minimal__wrap {
     overflow: hidden;
     padding: calc(var(--base) * 2.5) calc(var(--base) * 2);
-    background: var(--cms-glass-sheet);
-    border: 1px solid var(--cms-glass-border);
-    border-radius: var(--style-radius-l);
-    box-shadow: var(--cms-glass-rim), var(--cms-glass-shadow);
-    -webkit-backdrop-filter: var(--cms-glass-blur);
-    backdrop-filter: var(--cms-glass-blur);
+    background: var(--cms-sheet);
+    border: var(--cms-rule-w) solid var(--cms-rule);
+    box-shadow: var(--cms-offset-l) var(--cms-offset-l) 0 var(--cms-purple);
   }
 
   .login__brand {
@@ -1276,7 +1060,6 @@ a.nav__link:is(:hover, :focus-visible):not(.active, :has(.nav__link-indicator)) 
   color: var(--cms-muted);
   background: transparent;
   border: 0;
-  border-radius: var(--style-radius-m);
   cursor: pointer;
   transition:
     background-color var(--cms-dur) var(--cms-ease),
@@ -1284,8 +1067,8 @@ a.nav__link:is(:hover, :focus-visible):not(.active, :has(.nav__link-indicator)) 
 }
 
 .password-toggle:hover {
-  color: var(--theme-text);
-  background: var(--theme-elevation-100);
+  color: var(--cms-text);
+  background: var(--cms-hover);
 }
 
 .password-toggle:active {
@@ -1297,57 +1080,41 @@ a.nav__link:is(:hover, :focus-visible):not(.active, :has(.nav__link-indicator)) 
   outline-offset: var(--accessibility-outline-offset);
 }
 
-/* Photo panel — hidden below 861px, where login stays a single-column card. */
+/* Login panel — a field of blue printed through a coarse halftone screen, the
+   tagline set in the poster voice with a pink pass printed slightly off
+   register. Held constant across light and dark: the text sits on the blue,
+   not on a theme surface. Hidden below 861px, where login is a single card. */
 .login-panel {
-  position: relative;
   display: none;
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
   padding: calc(var(--base) * 2.5) calc(var(--base) * 2);
-  background-color: var(--cms-photo-fallback);
-  background-image: var(--cms-login-photo);
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  border-inline-start: 1px solid var(--theme-border-color);
-}
-
-/* Scrim so the tagline reads over any part of the photo. */
-.login-panel::before {
-  content: '';
-  position: absolute;
-  z-index: 0;
-  inset: auto 0 0 0;
-  height: 65%;
-  background: linear-gradient(to top, var(--cms-scrim-strong) 0%, var(--cms-scrim-soft) 55%, transparent 100%);
-  pointer-events: none;
+  background-color: oklch(46.7% 0.134 264);
+  background-image: radial-gradient(oklch(100% 0 0 / 0.16) 1.6px, transparent 2px);
+  background-size: 9px 9px;
+  border-inline-start: var(--cms-rule-w) solid var(--cms-rule);
 }
 
 .login-panel__tagline {
-  position: relative;
-  z-index: 1;
-  max-width: 16ch;
+  max-width: 12ch;
   font-family: var(--cms-font-display);
+  font-stretch: 62%;
   font-style: normal;
-  font-size: clamp(1.5rem, 1rem + 2vw, 2.25rem);
-  line-height: 1.05;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--cms-on-photo);
-  text-shadow: var(--cms-photo-text-shadow);
+  font-size: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  line-height: 0.92;
+  font-weight: 900;
+  color: oklch(100% 0 0);
+  text-shadow: 3px 3px 0 oklch(69.3% 0.236 350);
   overflow-wrap: anywhere;
 }
 
 .login-panel__description {
-  position: relative;
-  z-index: 1;
   max-width: 34ch;
   margin-top: calc(var(--base) * 0.75);
   font-size: 15px;
   line-height: 1.5;
-  color: var(--cms-on-photo-muted);
-  text-shadow: var(--cms-photo-text-shadow);
+  color: oklch(100% 0 0 / 0.88);
 }
 
 @media (min-width: 861px) {
@@ -1388,8 +1155,15 @@ a.nav__link:is(:hover, :focus-visible):not(.active, :has(.nav__link-indicator)) 
 @media (prefers-reduced-motion: reduce) {
   .card,
   .nav__link,
-  .table tbody tr {
+  .table tbody tr,
+  .btn,
+  .app-header__account {
     transition-duration: 0.01ms;
+  }
+
+  :is(.btn--style-primary, .btn--style-error):not(.btn--disabled):is(:hover, :active),
+  .app-header__account:hover {
+    transform: none;
   }
 }
 
@@ -1397,7 +1171,7 @@ a.nav__link:is(:hover, :focus-visible):not(.active, :has(.nav__link-indicator)) 
    the request is running — this form passes no `disabled` and no `initializing`,
    so on the login screen `btn--disabled` *is* the loading state. A ring spins in
    front of the label, which stays put so the button doesn't change width. The
-   fill is left alone: the primary button keeps its accent in the disabled state
+   fill is left alone: the primary button keeps its blue in the disabled state
    (this file's unlayered --bg-color outranks Payload's layered disabled one), so
    it reads as busy rather than dead. */
 .login__form .form-submit .btn--disabled .btn__content {
@@ -1436,92 +1210,42 @@ a.nav__link:is(:hover, :focus-visible):not(.active, :has(.nav__link-indicator)) 
 
 /* ---- Confirmation modals ------------------------------------------------------- */
 /* Leave without saving — and Payload's other confirm dialogs, which share
-   ConfirmationModal — as a centred card over a dimmed, blurred page instead of
-   bare text on a translucent wash. Actions align right, and the card eases in
-   on open (skipped for reduced motion). */
+   ConfirmationModal — as a white card ruled in ink with a purple offset, over a
+   flat ink wash (no blur: print has none). Actions align right, and the card
+   eases in on open (skipped for reduced motion). */
 .confirmation-modal {
-  --cms-dialog-fill: oklch(100% 0 0 / 0.62);
-  --cms-dialog-sheen: linear-gradient(
-    140deg,
-    oklch(100% 0 0 / 0.55),
-    oklch(100% 0 0 / 0.1) 42%,
-    transparent 70%
-  );
-  --cms-dialog-blur: blur(44px) saturate(180%);
-  --cms-dialog-shadow:
-    0 24px 48px -16px oklch(20% 0.01 255 / 0.3),
-    0 2px 6px -2px oklch(20% 0.01 255 / 0.12);
-
   padding: 16px;
 }
 
-html[data-theme='dark'] .confirmation-modal {
-  --cms-dialog-fill: oklch(24% 0.012 255 / 0.55);
-  --cms-dialog-sheen: linear-gradient(
-    140deg,
-    oklch(100% 0 0 / 0.12),
-    oklch(100% 0 0 / 0.03) 45%,
-    transparent 70%
-  );
-  --cms-dialog-shadow:
-    0 24px 48px -16px oklch(0% 0 0 / 0.55),
-    0 2px 6px -2px oklch(0% 0 0 / 0.35);
-}
-
-/* The glass tokens on :root go solid under reduced transparency; the dialog's
-   own tokens have to follow, since they are set on .confirmation-modal and
-   would otherwise win. */
-@media (prefers-reduced-transparency: reduce) {
-  .confirmation-modal,
-  html[data-theme='dark'] .confirmation-modal {
-    --cms-dialog-fill: var(--theme-elevation-0);
-    --cms-dialog-sheen: none;
-    --cms-dialog-blur: none;
-  }
-}
-
 /* Payload's blur-bg mixin splits the scrim in two — ::before is the dim, ::after
-   is the blur. Less dim, more blur than before: the page should read as colour
-   behind the glass, not as content. */
+   is the blur. The dim is kept, the blur dropped. */
 .confirmation-modal::before {
-  background: oklch(15% 0.01 255 / 0.35);
+  background: color-mix(in oklch, var(--color-base-1000) 45%, transparent);
   opacity: 1;
 }
 
 .confirmation-modal::after {
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
-/* The card itself: a thinner fill than the content sheet so the colour behind it
-   comes through, a deep blur so what comes through is colour and not text, a
-   diagonal sheen falling off toward the bottom-right, and the shared rim. */
 .confirmation-modal__wrapper {
   box-sizing: border-box;
-  width: min(440px, 100%);
+  width: min(440px, calc(100% - var(--cms-offset-l)));
   gap: 20px;
   padding: 28px;
-  background-color: var(--cms-dialog-fill);
-  background-image: var(--cms-dialog-sheen);
-  border: 1px solid var(--cms-glass-border);
-  border-radius: 20px;
-  box-shadow: var(--cms-glass-rim), var(--cms-dialog-shadow);
-  -webkit-backdrop-filter: var(--cms-dialog-blur);
-  backdrop-filter: var(--cms-dialog-blur);
-  animation: cms-dialog-in 180ms var(--cms-ease) both;
+  background-color: var(--cms-sheet);
+  border: var(--cms-rule-w) solid var(--cms-rule);
+  box-shadow: var(--cms-offset-l) var(--cms-offset-l) 0 var(--cms-purple);
+  animation: cms-dialog-in 160ms var(--cms-ease) both;
 }
 
 .confirmation-modal__content {
-  gap: 6px;
+  gap: 8px;
 }
 
 .confirmation-modal__content h1 {
-  font-family: var(--cms-font-display);
-  font-style: normal;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  font-size: 30px;
 }
 
 .confirmation-modal__content p {
@@ -1533,13 +1257,13 @@ html[data-theme='dark'] .confirmation-modal {
 .confirmation-modal__controls {
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: 12px;
 }
 
 @keyframes cms-dialog-in {
   from {
     opacity: 0;
-    transform: translateY(6px) scale(0.98);
+    transform: translate(4px, 4px);
   }
 
   to {
@@ -1555,74 +1279,59 @@ html[data-theme='dark'] .confirmation-modal {
 }
 
 /* ---- Upload fields ------------------------------------------------------------- */
-/* Three surfaces share this: the file area on an upload collection (.file-field),
-   the cards an upload relationship field lists (.upload-field-card), and the
-   dropzone inside both — plus the bulk upload drawer, which reuses the same
-   dropzone. Payload draws them as flat elevation slabs with a dotted hairline;
-   here they join the dashboard card family — tinted glass, the glass hairline,
-   the larger corner — and the drag state picks up the accent. */
+/* The file area on an upload collection (.file-field), the cards an upload
+   relationship field lists (.upload-field-card), and the dropzone inside both —
+   plus the bulk upload drawer, which reuses the same dropzone. Paper slabs and
+   white cards ruled in ink; the drag state picks up the blue. */
 .file-field {
-  background: var(--cms-glass-tint);
-  border: 1px solid var(--cms-glass-line);
-  border-radius: var(--style-radius-l);
-}
-
-/* The thumbnail is flush with the slab's leading edge, so its corners follow,
-   inset by the slab's own border. */
-.file-field__thumbnail-wrap .thumbnail {
-  border-radius: calc(var(--style-radius-l) - 1px) 0 0 calc(var(--style-radius-l) - 1px);
+  background: var(--cms-paper);
+  border: var(--cms-rule-w) solid var(--cms-rule);
 }
 
 .upload-field-card {
-  background: var(--cms-glass-card);
-  border-color: var(--cms-glass-line);
-  border-radius: var(--style-radius-l);
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-sm);
+  background: var(--cms-sheet);
+  border: var(--cms-rule-w) solid var(--cms-rule);
+  box-shadow: none;
 }
 
 .upload-relationship-details__meta {
   color: var(--cms-muted);
 }
 
-/* Dashed rather than dotted, on the same hairline weight as the rest of the
-   theme, and it answers the pointer before you drop anything on it. */
 .dropzone {
-  border: 1px dashed var(--theme-elevation-200);
-  border-radius: var(--style-radius-l);
+  border: var(--cms-rule-w) dashed var(--theme-elevation-300);
 }
 
 .dropzone:hover {
-  border-color: var(--theme-elevation-300);
+  border-color: var(--cms-rule);
 }
 
-/* Dragging: Payload fills with the success ramp's pale wash. The accent says the
-   same thing in this theme's voice, and the line goes solid to read as armed. */
+/* Dragging: the line goes solid blue over a blue halftone, to read as armed. */
 .dropzone.dragging {
   border-style: solid;
   border-color: var(--cms-accent);
-  background: color-mix(in oklch, var(--cms-accent) 8%, transparent);
-  box-shadow: var(--cms-shadow-lift);
+  background-color: color-mix(in oklch, var(--cms-accent) 6%, transparent);
+  background-image: radial-gradient(
+    color-mix(in oklch, var(--cms-accent) 30%, transparent) 1px,
+    transparent 1.4px
+  );
+  background-size: var(--cms-halftone-size);
 }
 
-/* "or", "drag and drop a file": the theme's mono label voice, keeping Payload's
-   lowercase — the phrases are too long to shout in caps. */
 .file-field__orText,
 .file-field__dragAndDropText,
 .upload__dropzoneContent__orText,
 .upload__dragAndDropText {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-size: 13px;
   color: var(--cms-muted);
 }
 
 /* ---- Auth fields --------------------------------------------------------------- */
 /* Email, Change Password and Force Unlock on /admin/account — and on a user
-   document, which renders the same block. Payload boxes them in a grey elevation
-   slab with its own padding, which on the glass sheet reads as a panel inside a
-   panel; the block sits in the form like any other field instead. Its flex gap is
-   left alone, so the rows keep their spacing. Payload's mid-break padding is
-   layered, so this unlayered rule covers small screens too. */
+   document, which renders the same block. Payload boxes them in a grey slab with
+   its own padding, which on the sheet reads as a panel inside a panel; the block
+   sits in the form like any other field instead. Its flex gap is left alone.
+   Payload's mid-break padding is layered, so this covers small screens too. */
 .auth-fields {
   padding: 0;
   background: transparent;
@@ -1630,11 +1339,8 @@ html[data-theme='dark'] .confirmation-modal {
 
 /* ---- Admin theme picker -------------------------------------------------------- */
 /* Payload renders the Admin Theme choice as a RadioGroupField — three dots in a
-   row. A real dropdown would mean replacing the control, and the only slot for
-   that is admin.components.views.account, which replaces the whole account
-   screen. This is the same choice as one glass pill with three segments: the
-   dots are dropped and each label becomes the hit target, with the current one
-   lit like the active nav item.
+   row. Here it is one ruled box with three segments: the dots are dropped and
+   each label becomes the hit target, the current one printed solid in ink.
    Scoped to .payload-settings so radio fields in collections keep Payload's
    dots. The dot carried the focus ring (input:focus + styled-radio), so the
    segment takes that job over via :has(). */
@@ -1644,12 +1350,9 @@ html[data-theme='dark'] .confirmation-modal {
   gap: 2px;
   width: max-content;
   max-width: 100%;
-  padding: 3px;
-  background-color: var(--cms-glass-card);
-  background-image: var(--cms-glass-sheen);
-  border: 1px solid var(--cms-glass-line);
-  border-radius: 999px;
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-sm);
+  padding: 2px;
+  background-color: var(--cms-sheet);
+  border: var(--cms-rule-w) solid var(--cms-rule);
 }
 
 .payload-settings .radio-group--group li {
@@ -1662,7 +1365,6 @@ html[data-theme='dark'] .confirmation-modal {
   font-size: 13px;
   line-height: 18px;
   color: var(--cms-muted);
-  border-radius: 999px;
   transition:
     background-color var(--cms-dur) var(--cms-ease),
     color var(--cms-dur) var(--cms-ease);
@@ -1677,85 +1379,60 @@ html[data-theme='dark'] .confirmation-modal {
 }
 
 .payload-settings .radio-input:not(.radio-input--is-selected):hover {
-  color: var(--theme-text);
-  background-color: var(--cms-glass-tint);
+  color: var(--cms-text);
+  background-color: var(--cms-hover);
 }
 
 .payload-settings .radio-input--is-selected {
-  color: var(--theme-text);
-  font-weight: 500;
-  background-color: var(--cms-nav-active);
-  background-image: var(--cms-glass-sheen);
-  box-shadow: var(--cms-glass-rim), inset 0 0 0 1px var(--cms-glass-line);
+  color: var(--cms-paper);
+  font-weight: 600;
+  background-color: var(--cms-ink);
 }
 
 .payload-settings .radio-input:has(input[type='radio']:focus-visible) {
   outline: var(--accessibility-outline);
-  outline-offset: -1px;
+  outline-offset: 1px;
 }
 
 /* ---- Drawers ------------------------------------------------------------------- */
 /* The right-hand sheet (relationship edit, bulk upload, blocks picker, folder
-   move) as the same frosted panel as the content sheet: dimmed blurred page
-   behind it, glass fill, a lit left edge and rounded left corners.
-   - Payload's blur-bg mixin paints a 75% --theme-bg wash in its ::before and the
-     blur in its ::after; only the wash is retuned to the dialog scrim.
-   - Fill and blur sit on .drawer__content itself. Payload leaves an empty
-     .drawer__blur-bg-content div inside it, but painting there needs a
-     z-index: -1 layer kept trapped in the content's stacking context; the glass
-     belongs on the element that already carries the corners and the border.
-     Nothing inside a drawer is position: fixed, so making it a containing block
-     costs nothing (Payload's popups are absolute).
-   - Payload's own open/close timing is left alone. */
+   move) as a white sheet ruled in ink, its purple offset falling to the left as
+   it slides in from the right, over the same flat ink wash as the dialogs.
+   Payload's blur-bg mixin paints a wash in its ::before and the blur in its
+   ::after; the wash is retuned and the blur dropped. Payload's own open/close
+   timing is left alone. */
 .drawer__blur-bg::before {
-  background: oklch(15% 0.01 255 / 0.4);
+  background: color-mix(in oklch, var(--color-base-1000) 45%, transparent);
   opacity: 1;
 }
 
 .drawer__blur-bg::after {
-  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .drawer__content {
-  background-color: var(--cms-glass-sheet);
-  -webkit-backdrop-filter: var(--cms-glass-blur);
-  backdrop-filter: var(--cms-glass-blur);
-  border-inline-start: 1px solid var(--cms-glass-border);
-  border-start-start-radius: 20px;
-  border-end-start-radius: 20px;
-  box-shadow: var(--cms-glass-rim), var(--cms-glass-shadow);
+  background-color: var(--cms-sheet);
+  border-inline-start: var(--cms-rule-w) solid var(--cms-rule);
+  box-shadow: calc(-1 * var(--cms-offset-l)) 0 0 var(--cms-purple);
 }
 
-/* Titles in the display face, and every drawer rule (header underline, the
-   doc drawer's divider) on the glass hairline instead of a flat elevation. */
-.drawer__header__title,
-.doc-drawer__header-text,
-.drawer-action-header__title,
-.bulk-upload--drawer-header h2 {
-  font-family: var(--cms-font-display);
-  font-style: normal;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  overflow-wrap: anywhere;
-  min-width: 0;
-}
-
+/* Every drawer rule (header underline, the doc drawer's divider) in ink. */
 .doc-drawer__header,
 .drawer-action-header,
 .bulk-upload--drawer-header {
-  border-bottom-color: var(--cms-glass-line);
+  border-bottom: var(--cms-rule-w) solid var(--cms-rule);
 }
 
 .doc-drawer__divider {
-  background: var(--cms-glass-line);
+  background: var(--cms-rule);
 }
 
 /* Close buttons: Payload centres an oversized X in a small overflow-hidden box,
-   so the box just gets a round clip and a quiet hover chip — no resizing, which
-   would knock the icon's negative margin off centre. */
+   so the box just gets a quiet hover fill — no resizing, which would knock the
+   icon's negative margin off centre. */
 .drawer__header__close,
 .doc-drawer__header-close {
-  border-radius: 999px;
   color: var(--cms-muted);
   transition:
     color var(--cms-dur) var(--cms-ease),
@@ -1766,40 +1443,28 @@ html[data-theme='dark'] .confirmation-modal {
 .drawer__header__close:focus-visible,
 .doc-drawer__header-close:hover,
 .doc-drawer__header-close:focus-visible {
-  color: var(--theme-text);
-  background-color: var(--cms-glass-tint);
+  color: var(--cms-text);
+  background-color: var(--cms-hover);
 }
 
 /* ---- Toasts -------------------------------------------------------------------- */
-/* Payload's Sonner toasts as frosted glass cards, like the dialogs: blurred glass
-   under the shared sheen and rim, rounder corners. Instead of Payload's solid
-   pastel fill, each type is a faint wash of its colour over the glass plus a
-   tinted edge; text stays in the theme text colour. Payload's icons already paint
-   from the success/error/warning ramps, so they are left alone.
-   The fill stays at sheet weight rather than thinning out like the dialog's: a
-   toast lands over whatever is on screen and has to be readable in the second it
-   is there, so the glass comes from the sheen and the rim, not from transparency.
-   The sheen is the top background layer; `none` is a valid layer under reduced
-   transparency, which is why this one can compose it and box-shadow cannot. */
+/* Payload's Sonner toasts as white slips: ruled and offset in the tone of the
+   message — blue for done, red for an error, amber for a warning, ink for the
+   rest. Text stays the theme text colour, and Payload's icons already paint
+   from the success/error/warning ramps, so they are left alone. */
 .payload-toast-container .payload-toast-item {
-  --cms-toast-tone: var(--theme-elevation-600);
-  --cms-toast-tint: color-mix(in oklch, var(--cms-toast-tone) 10%, transparent);
+  --cms-toast-tone: var(--cms-ink);
 
   gap: 12px;
   padding: 12px 16px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 20px;
-  color: var(--theme-text);
-  background:
-    var(--cms-glass-sheen),
-    linear-gradient(var(--cms-toast-tint), var(--cms-toast-tint)),
-    var(--cms-glass-sheet);
-  border: 1px solid color-mix(in oklch, var(--cms-toast-tone) 30%, var(--cms-glass-border));
-  border-radius: 12px;
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-md), var(--cms-glass-shadow);
-  -webkit-backdrop-filter: var(--cms-glass-blur);
-  backdrop-filter: var(--cms-glass-blur);
+  color: var(--cms-text);
+  background: var(--cms-sheet);
+  border: var(--cms-rule-w) solid var(--cms-toast-tone);
+  border-radius: 0;
+  box-shadow: var(--cms-offset-m) var(--cms-offset-m) 0 var(--cms-toast-tone);
 }
 
 .payload-toast-container .payload-toast-item.toast-success {
@@ -1814,8 +1479,8 @@ html[data-theme='dark'] .confirmation-modal {
   --cms-toast-tone: var(--theme-warning-500);
 }
 
-/* Close: a muted glyph that picks up a soft glass chip on hover, the same for
-   every type (Payload recolours it per type). */
+/* Close: a muted glyph with a quiet hover fill, the same for every type
+   (Payload recolours it per type). */
 .payload-toast-container .payload-toast-item .payload-toast-close-button {
   display: grid;
   place-items: center;
@@ -1824,7 +1489,7 @@ html[data-theme='dark'] .confirmation-modal {
   height: 24px;
   padding: 0;
   color: var(--cms-muted);
-  border-radius: var(--style-radius-m);
+  border-radius: 0;
   cursor: pointer;
   transition:
     background-color var(--cms-dur) var(--cms-ease),
@@ -1832,8 +1497,8 @@ html[data-theme='dark'] .confirmation-modal {
 }
 
 .payload-toast-container .payload-toast-item .payload-toast-close-button:hover {
-  color: var(--theme-text);
-  background: var(--cms-glass-tint);
+  color: var(--cms-text);
+  background: var(--cms-hover);
 }
 
 .payload-toast-container .payload-toast-item .payload-toast-close-button:focus-visible {
@@ -1843,10 +1508,9 @@ html[data-theme='dark'] .confirmation-modal {
 
 /* ---- Pagination -------------------------------------------------------------- */
 /* The list footer row: .paginator (arrows, page buttons, "…" separators), the
-   "1-10 of 42" count, then the per-page popup trigger. The paginator becomes one
-   glass pill holding round page chips; the per-page trigger is a matching chip.
-   Payload's own rules are layered, so these unlayered ones win outright; its
-   per-child margins are replaced by a flex gap. */
+   "1-10 of 42" count, then the per-page popup trigger. The paginator is one
+   ruled box of square page buttons, the current page printed in blue; the
+   per-page trigger matches it. Payload's per-child margins become a flex gap. */
 .collection-list__page-controls {
   flex-wrap: wrap;
   gap: 12px;
@@ -1856,11 +1520,9 @@ html[data-theme='dark'] .confirmation-modal {
   display: flex;
   align-items: center;
   gap: 2px;
-  padding: 4px;
-  background: var(--cms-glass-card);
-  border: 1px solid var(--cms-glass-line);
-  border-radius: 999px;
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-sm);
+  padding: 2px;
+  background: var(--cms-sheet);
+  border: var(--cms-rule-w) solid var(--cms-rule);
 }
 
 .paginator .paginator__page,
@@ -1877,11 +1539,10 @@ html[data-theme='dark'] .confirmation-modal {
   height: 32px;
   padding: 0;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   color: var(--cms-muted);
   background: transparent;
-  border-radius: 999px;
   transition:
     background-color var(--cms-dur) var(--cms-ease),
     color var(--cms-dur) var(--cms-ease);
@@ -1889,16 +1550,15 @@ html[data-theme='dark'] .confirmation-modal {
 
 .paginator .paginator__page:hover,
 .paginator .clickable-arrow:not(.clickable-arrow--is-disabled):hover {
-  color: var(--theme-text);
-  background: var(--cms-glass-tint);
+  color: var(--cms-text);
+  background: var(--cms-hover);
 }
 
 .paginator .paginator__page--is-current,
 .paginator .paginator__page--is-current:hover {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--cms-on-accent);
   background: var(--cms-accent);
-  box-shadow: var(--cms-shadow-lift);
 }
 
 .paginator .paginator__separator {
@@ -1918,42 +1578,33 @@ html[data-theme='dark'] .confirmation-modal {
   color: var(--cms-muted);
 }
 
-/* Per-page trigger: same chip as a page button, wide enough for its label. */
 .collection-list__page-controls .per-page__base-button {
   gap: 4px;
-  height: 32px;
+  height: 36px;
   padding: 0 12px;
   font-size: 13px;
-  font-weight: 500;
-  color: var(--cms-muted);
-  background: var(--cms-glass-card);
-  border: 1px solid var(--cms-glass-line);
-  border-radius: 999px;
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-sm);
-  transition:
-    background-color var(--cms-dur) var(--cms-ease),
-    color var(--cms-dur) var(--cms-ease);
+  font-weight: 600;
+  color: var(--cms-text);
+  background: var(--cms-sheet);
+  border: var(--cms-rule-w) solid var(--cms-rule);
+  transition: background-color var(--cms-dur) var(--cms-ease);
 }
 
 .collection-list__page-controls .per-page__base-button:hover {
-  color: var(--theme-text);
-  background: var(--cms-glass-tint);
+  background: var(--cms-hover);
 }
 
 /* ---- List controls ----------------------------------------------------------- */
 /* The bar above a list table: a search input plus the Columns / Filters / Sort
-   toggles, and the panels those toggles open below it. Payload's flat
-   elevation-50 bar becomes one glass pill, the toggles are chips inside it, and
-   the panels are glass cards. Below Payload's small break ($breakpoint-s-width,
-   768px) the bar unstacks into transparent full-width rows, so the pill shape
-   only applies above it. */
+   toggles, and the panels those toggles open below it. Payload's flat grey bar
+   becomes one ruled box with the toggles as ruled buttons inside it, and the
+   panels are ruled boxes on paper. Below Payload's small break (768px) the bar
+   unstacks into full-width rows, so the box only applies above it. */
 @media (min-width: 769px) {
   .list-controls__wrap {
-    padding: 6px 6px 6px 16px;
-    background: var(--cms-glass-card);
-    border: 1px solid var(--cms-glass-line);
-    border-radius: 999px;
-    box-shadow: var(--cms-glass-rim), var(--cms-shadow-sm);
+    padding: 4px 4px 4px 14px;
+    background: var(--cms-sheet);
+    border: var(--cms-rule-w) solid var(--cms-rule);
   }
 
   /* The bar is the field's surface, so the input itself is invisible. */
@@ -1969,21 +1620,17 @@ html[data-theme='dark'] .confirmation-modal {
   height: 32px;
   padding-inline: 12px;
   font-size: 13px;
-  font-weight: 500;
-  color: var(--cms-muted);
-  background: var(--cms-glass-sheet);
-  border: 1px solid var(--cms-glass-line);
-  border-radius: 999px;
-  box-shadow: var(--cms-glass-rim);
-  transition:
-    background-color var(--cms-dur) var(--cms-ease),
-    color var(--cms-dur) var(--cms-ease);
+  font-weight: 600;
+  color: var(--cms-text);
+  background: var(--cms-paper);
+  border: 0;
+  border-radius: 0;
+  transition: background-color var(--cms-dur) var(--cms-ease);
 }
 
 .list-controls__buttons-wrap .pill--has-action:hover,
 .list-controls__buttons-wrap .pill--has-action:active {
-  color: var(--theme-text);
-  background: var(--cms-glass-tint);
+  background: var(--cms-hover);
 }
 
 /* Panels the toggles reveal: columns, filters, sort. */
@@ -1991,82 +1638,89 @@ html[data-theme='dark'] .confirmation-modal {
 .list-controls .where-builder,
 .list-controls .sort-complex {
   padding: 16px;
-  background: var(--cms-glass-card);
-  border: 1px solid var(--cms-glass-line);
-  border-radius: 16px;
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-sm);
+  background: var(--cms-paper);
+  border: var(--cms-rule-w) solid var(--cms-rule);
 }
 
-/* Column chips: off by default, accent-tinted when the column is shown. */
+/* Column chips: ruled when off, printed solid blue when the column is shown. */
 .column-selector .column-selector__column {
   height: 30px;
   padding-inline: 12px;
   font-size: 13px;
-  color: var(--cms-muted);
-  background: transparent;
-  border-radius: 999px;
-  box-shadow: inset 0 0 0 1px var(--cms-glass-line);
+  font-weight: 500;
+  color: var(--cms-text);
+  background: var(--cms-sheet);
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px var(--theme-elevation-300);
   transition:
     background-color var(--cms-dur) var(--cms-ease),
     color var(--cms-dur) var(--cms-ease);
 }
 
 .column-selector .column-selector__column:hover {
-  color: var(--theme-text);
-  background: var(--cms-glass-tint);
-  box-shadow: inset 0 0 0 1px var(--cms-glass-line);
+  background: var(--cms-hover);
+  box-shadow: inset 0 0 0 1px var(--cms-rule);
 }
 
 .column-selector .column-selector__column--active,
 .column-selector .column-selector__column--active:hover {
-  color: var(--cms-accent);
-  background: color-mix(in oklch, var(--cms-accent) 10%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--cms-accent) 35%, transparent);
+  color: var(--cms-on-accent);
+  background: var(--cms-accent);
+  box-shadow: none;
 }
 
 /* ---- List header actions ------------------------------------------------------ */
 /* "Create new" and "Bulk Upload" sit next to the collection title as Payload
-   pill buttons. Create new is the accent action; Bulk Upload is the quiet glass
-   chip beside it. */
+   pill buttons, squared off here. Create new is the blue action with its pink
+   offset; Bulk Upload is the white ruled button beside it. */
 .list-header__title-actions .btn--style-pill {
-  --bg-color: var(--cms-glass-sheet);
-  --color: var(--cms-muted);
-  --hover-bg: var(--cms-glass-tint);
-  --hover-color: var(--theme-text);
+  --bg-color: var(--cms-sheet);
+  --color: var(--cms-text);
+  --hover-bg: var(--cms-hover);
+  --hover-color: var(--cms-text);
 
-  border: 1px solid var(--cms-glass-line);
-  border-radius: 999px;
-  box-shadow: var(--cms-glass-rim);
-  background-image: var(--cms-glass-sheen);
+  border: var(--cms-rule-w) solid var(--cms-rule);
+  border-radius: 0;
 }
 
 .list-header__title-actions .list-create-new-doc__create-new-button {
   --bg-color: var(--cms-accent);
   --color: var(--cms-on-accent);
-  --hover-bg: var(--cms-accent-hover);
+  --hover-bg: var(--cms-accent);
   --hover-color: var(--cms-on-accent);
 
+  margin-inline-end: var(--cms-offset-s);
   border-color: transparent;
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-lift);
-  background-image: var(--cms-glass-sheen-soft);
+  box-shadow: var(--cms-offset-s) var(--cms-offset-s) 0 var(--cms-pink);
+  transition:
+    transform var(--cms-dur) var(--cms-ease),
+    box-shadow var(--cms-dur) var(--cms-ease);
+}
+
+.list-header__title-actions .list-create-new-doc__create-new-button:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 var(--cms-pink);
+}
+
+.list-header__title-actions .list-create-new-doc__create-new-button:active {
+  transform: translate(var(--cms-offset-s), var(--cms-offset-s));
+  box-shadow: none;
 }
 
 /* ---- Bulk selection actions ---------------------------------------------------- */
 /* Appears once a row checkbox is ticked: "N selected — Select all — Edit Delete".
    Payload renders the count and underlined text buttons separated by literal
    "—" spans (every span after the count is a separator). The whole thing
-   becomes one glass pill of chips, so the separators are dropped and Delete
+   becomes one ruled box of buttons, so the separators are dropped and Delete
    takes the error tone. */
 .list-selection {
   align-items: center;
-  gap: 4px;
-  padding: 4px 4px 4px 14px;
+  gap: 2px;
+  padding: 2px 2px 2px 12px;
   font-size: 13px;
   color: var(--cms-muted);
-  background: var(--cms-glass-card);
-  border: 1px solid var(--cms-glass-line);
-  border-radius: 999px;
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-sm);
+  background: var(--cms-sheet);
+  border: var(--cms-rule-w) solid var(--cms-rule);
 }
 
 .list-selection > span ~ span {
@@ -2080,20 +1734,16 @@ html[data-theme='dark'] .confirmation-modal {
   height: 28px;
   padding-inline: 12px;
   font-size: 13px;
-  font-weight: 500;
-  color: var(--cms-muted);
+  font-weight: 600;
+  color: var(--cms-text);
   text-decoration: none;
   background: transparent;
-  border-radius: 999px;
-  transition:
-    background-color var(--cms-dur) var(--cms-ease),
-    color var(--cms-dur) var(--cms-ease);
+  transition: background-color var(--cms-dur) var(--cms-ease);
 }
 
 .list-selection__button:hover,
 .list-selection__button:focus-visible {
-  color: var(--theme-text);
-  background: var(--cms-glass-tint);
+  background: var(--cms-hover);
 }
 
 .list-selection__button:focus-visible {
@@ -2111,14 +1761,12 @@ html[data-theme='dark'] .confirmation-modal {
   background: color-mix(in oklch, var(--theme-error-500) 12%, transparent);
 }
 
-/* Small screens: the selection bar is fixed to the bottom of the viewport —
-   float it as a glass bar instead of a flat block on the page background. */
+/* Small screens: the selection bar is fixed to the bottom of the viewport, as a
+   solid paper bar with an ink rule above it. */
 .collection-list__list-selection {
   padding: 10px 16px;
-  background: var(--cms-glass-chrome);
-  border-top: 1px solid var(--cms-glass-border);
-  -webkit-backdrop-filter: var(--cms-glass-blur);
-  backdrop-filter: var(--cms-glass-blur);
+  background: var(--cms-paper);
+  border-top: var(--cms-rule-w) solid var(--cms-rule);
 }
 
 /* ---- Action icons -------------------------------------------------------------- */
@@ -2127,7 +1775,13 @@ html[data-theme='dark'] .confirmation-modal {
    sidebar icons. The Edit button carries no class of its own; its wrapper
    (.edit-many) identifies it, and Publish/Unpublish beside it stay label-only. */
 .list-create-new-doc__create-new-button .btn__content::before,
-.list-header__title-actions .btn--style-pill:not(.list-create-new-doc__create-new-button, .create-new-doc-in-folder__button, .create-new-doc-in-folder__popup-button) .btn__content::before,
+.list-header__title-actions
+  .btn--style-pill:not(
+    .list-create-new-doc__create-new-button,
+    .create-new-doc-in-folder__button,
+    .create-new-doc-in-folder__popup-button
+  )
+  .btn__content::before,
 .list-selection .edit-many > .list-selection__button::before,
 .list-selection__button.delete-documents__toggle::before {
   content: '';
@@ -2146,11 +1800,17 @@ html[data-theme='dark'] .confirmation-modal {
 
 /* Bulk Upload is the one pill in that row Payload gives no class of its own, so
    it is addressed as "not either create button". */
-.list-header__title-actions .btn--style-pill:not(.list-create-new-doc__create-new-button, .create-new-doc-in-folder__button, .create-new-doc-in-folder__popup-button) .btn__content::before {
+.list-header__title-actions
+  .btn--style-pill:not(
+    .list-create-new-doc__create-new-button,
+    .create-new-doc-in-folder__button,
+    .create-new-doc-in-folder__popup-button
+  )
+  .btn__content::before {
   --cms-action-icon: var(--cms-icon-upload);
 }
 
-/* The chips already space their contents with a gap. */
+/* The buttons already space their contents with a gap. */
 .list-selection .edit-many > .list-selection__button::before,
 .list-selection__button.delete-documents__toggle::before {
   margin-inline-end: 0;
@@ -2167,47 +1827,38 @@ html[data-theme='dark'] .confirmation-modal {
 /* ---- Dropdowns ----------------------------------------------------------------- */
 /* Every popup menu: the doc controls "…", the per-page picker, the column and
    sort pickers, the create-new split button. Payload draws .popup__content as a
-   flat --theme-input-bg panel with a CSS-triangle caret pointing at the trigger.
-   The panel becomes glass; the caret goes, because it is a triangle made of
-   border colours — it cannot blur or take a sheen with the panel, so it would
-   sit beside it as the one opaque piece. Its 10px offset is what positions the
-   panel, so hiding it leaves that as the gap and the menu still reads as
-   attached to its button. */
+   flat panel with a CSS-triangle caret; here it is a white slip ruled in ink
+   with an ink offset. The caret is a triangle of border colours that cannot
+   carry the rule, so it goes; its 10px offset is what positions the panel, so
+   that remains as the gap and the menu still reads as attached to its button. */
 .popup__content {
-  --popup-button-highlight: var(--cms-glass-tint);
+  --popup-button-highlight: var(--cms-hover);
 
-  background-color: var(--cms-glass-sheet);
-  background-image: var(--cms-glass-sheen);
-  border: 1px solid var(--cms-glass-line);
-  border-radius: var(--style-radius-l);
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-md), var(--cms-glass-shadow);
-  -webkit-backdrop-filter: var(--cms-glass-blur);
-  backdrop-filter: var(--cms-glass-blur);
+  background-color: var(--cms-sheet);
+  border: var(--cms-rule-w) solid var(--cms-rule);
+  border-radius: 0;
+  box-shadow: var(--cms-offset-m) var(--cms-offset-m) 0 var(--cms-ink);
 }
 
 .popup__caret {
   display: none;
 }
 
-/* Rows: the panel's corner, minus its padding, and the same tint-on-hover as
-   every other glass row. */
 .popup-button-list__button {
-  border-radius: var(--style-radius-m);
   transition: background-color var(--cms-dur) var(--cms-ease);
 }
 
 .popup-button-list__button--selected {
-  background-color: var(--cms-nav-active);
+  color: var(--cms-paper);
+  background-color: var(--cms-ink);
 }
 
 /* ---- Not found ----------------------------------------------------------------- */
 /* Payload's 404 is a short left-aligned card at the top of the view. It gets the
    whole sheet instead: the content centred in a box tall enough to fill what is
-   left of the viewport under the app header, with a compass above it — masked in
-   currentColor's place by the accent, the same technique as the nav and action
-   icons. The subtraction is deliberately generous (the desktop sheet costs 56px
-   in margin and wrap padding): a few pixels short reads as full height, a few
-   over adds a scrollbar. */
+   left of the viewport under the app header, with a compass above it printed in
+   pink. The subtraction is deliberately generous: a few pixels short reads as
+   full height, a few over adds a scrollbar. */
 .not-found {
   display: grid;
   place-items: center;
@@ -2228,8 +1879,7 @@ html[data-theme='dark'] .confirmation-modal {
   content: '';
   width: 80px;
   height: 80px;
-  background-color: var(--cms-accent);
-  opacity: 0.35;
+  background-color: var(--cms-pink);
   -webkit-mask: var(--cms-icon-compass) center / contain no-repeat;
   mask: var(--cms-icon-compass) center / contain no-repeat;
 }
@@ -2241,9 +1891,9 @@ html[data-theme='dark'] .confirmation-modal {
 /* ---- API view ------------------------------------------------------------------ */
 /* Payload renders this view inside a <Gutter right={false}>, so the JSON panel is
    meant to bleed to the viewport edge. Inside the content sheet that bleed runs
-   under the sheet's rounded corner and its flat grey slab (elevation-50, 100vh
-   tall) covers the glass — so the right gutter is put back and the panel becomes
-   a tinted card that ends with its content. */
+   past the sheet's right rule and its 100vh grey slab overflows the sheet — so
+   the right gutter is put back and the panel becomes a ruled paper box that ends
+   with its content. */
 .template-default__wrap > .query-inspector {
   padding-block-start: var(--base);
   padding-block-end: 24px;
@@ -2252,9 +1902,8 @@ html[data-theme='dark'] .confirmation-modal {
 
 .query-inspector__results {
   min-height: 0;
-  background-color: var(--cms-glass-tint);
-  border: 1px solid var(--cms-glass-line);
-  border-radius: var(--style-radius-l);
+  background-color: var(--cms-paper);
+  border: var(--cms-rule-w) solid var(--cms-rule);
 }
 
 /* The API URL is one long unbroken string and Payload clips it (overflow:

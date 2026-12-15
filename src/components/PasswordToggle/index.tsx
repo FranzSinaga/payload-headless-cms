@@ -29,6 +29,8 @@ export const PasswordToggle: React.FC = () => {
       get: () => typeProp.get?.call(el),
       set: () => {},
     })
+    // One-shot sync with a DOM node Payload owns, not derived state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setInput(el)
   }, [])
 

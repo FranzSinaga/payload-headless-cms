@@ -21,7 +21,9 @@ import { HeaderClock as HeaderClock_b4a8ed87cbdebba4c612db10b3df923d } from 'src
 import { PasswordToggle as PasswordToggle_243e96bfaad0efe2522204f93a966c34 } from 'src/components/PasswordToggle/index.tsx'
 import { BeforeLogin as BeforeLogin_f1c44d180fe0a0b1327344d9403c99a1 } from 'src/components/BeforeLogin/index.tsx'
 import { NavHome as NavHome_60038a1b0b934bc5c79a36de840a37d9 } from 'src/components/NavHome/index.tsx'
+import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
+/** @type import('payload').ImportMap */
 export const importMap = {
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalField": RscEntryLexicalField_44fe37237e0ebf4470c9990d8cb7b07e,
@@ -45,5 +47,6 @@ export const importMap = {
   "src/components/HeaderClock/index.tsx#HeaderClock": HeaderClock_b4a8ed87cbdebba4c612db10b3df923d,
   "src/components/PasswordToggle/index.tsx#PasswordToggle": PasswordToggle_243e96bfaad0efe2522204f93a966c34,
   "src/components/BeforeLogin/index.tsx#BeforeLogin": BeforeLogin_f1c44d180fe0a0b1327344d9403c99a1,
-  "src/components/NavHome/index.tsx#NavHome": NavHome_60038a1b0b934bc5c79a36de840a37d9
+  "src/components/NavHome/index.tsx#NavHome": NavHome_60038a1b0b934bc5c79a36de840a37d9,
+  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

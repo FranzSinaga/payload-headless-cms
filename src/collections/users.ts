@@ -6,6 +6,11 @@ export const Users: CollectionConfig = {
     useAsTitle: 'email',
   },
   auth: true,
+  access: {
+    read: ({ req: { user } }) => Boolean(user),
+    update: ({ req: { user } }) => (user ? { id: { equals: user.id } } : false),
+    delete: ({ req: { user } }) => (user ? { id: { equals: user.id } } : false),
+  },
   hooks: {
     // Payload clears the lock counters itself on a successful login, but only
     // once the account is already locked: resetLoginAttempts() bails unless

@@ -4,6 +4,8 @@ import { Link, LogOutIcon, useConfig, useTranslation } from '@payloadcms/ui'
 import { formatAdminURL } from 'payload/shared'
 import React from 'react'
 
+import { ThemePill } from '../ThemePill'
+
 export const LogoutButton: React.FC = () => {
   const { t } = useTranslation()
   const {
@@ -15,15 +17,22 @@ export const LogoutButton: React.FC = () => {
     },
   } = useConfig()
 
+  const label = t('authentication:logOut')
+
+  // Sidebar footer: icon-only log out in the left corner, theme pill in the right.
   return (
-    <Link
-      className="logout-button"
-      href={formatAdminURL({ adminRoute, path: logoutRoute })}
-      prefetch={false}
-    >
-      <LogOutIcon />
-      <span>{t('authentication:logOut')}</span>
-    </Link>
+    <div className="nav-footer">
+      <Link
+        aria-label={label}
+        className="logout-button"
+        href={formatAdminURL({ adminRoute, path: logoutRoute })}
+        prefetch={false}
+        title={label}
+      >
+        <LogOutIcon />
+      </Link>
+      <ThemePill />
+    </div>
   )
 }
 

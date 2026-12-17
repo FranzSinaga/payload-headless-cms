@@ -1,6 +1,6 @@
 'use client'
 
-import { Link, useConfig } from '@payloadcms/ui'
+import { Link, NavGroup, useConfig } from '@payloadcms/ui'
 import { usePathname } from 'next/navigation'
 import { formatAdminURL } from 'payload/shared'
 import React from 'react'
@@ -38,14 +38,14 @@ export const NavHome: React.FC = () => {
   } = useConfig()
 
   return (
-    <div className="nav-home">
+    <NavGroup label="General">
       <NavItem href={formatAdminURL({ adminRoute, path: '' })} id="nav-home" label="Home" />
       <NavItem
         href={formatAdminURL({ adminRoute, path: accountRoute })}
         id="nav-account"
         label="Profile"
       />
-    </div>
+    </NavGroup>
   )
 }
 

@@ -185,9 +185,8 @@
   --style-radius-l: 8px;
 
   /* Line icons used as CSS masks (tinted by background-color): house for the
-     breadcrumb home and the sidebar Home link, person for Profile. */
+     breadcrumb home. */
   --cms-icon-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10.5 12 3l9 7.5'/%3E%3Cpath d='M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5'/%3E%3C/svg%3E");
-  --cms-icon-user: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E");
   /* …and plus / pencil / trash for the list create, edit and delete actions. */
   --cms-icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14'/%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
   --cms-icon-pencil: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L18 10a2.83 2.83 0 0 0-4-4L4 16v4Z'/%3E%3Cpath d='m13.5 6.5 4 4'/%3E%3C/svg%3E");
@@ -195,6 +194,8 @@
   --cms-icon-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3.5 2'/%3E%3C/svg%3E");
   --cms-icon-compass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m15.6 8.4-2.2 5-5 2.2 2.2-5 5-2.2Z'/%3E%3C/svg%3E");
   --cms-icon-upload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4'/%3E%3Cpath d='m7.5 8.5 4.5-4.5 4.5 4.5'/%3E%3Cpath d='M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3'/%3E%3C/svg%3E");
+  /* Payload wordmark (from @payloadcms/ui graphics/Logo), for the sidebar top. */
+  --cms-logo-payload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 193.38 43.5' fill='black'%3E%3Cpath d='M18.01,35.63l-12.36-7.13c-.15-.09-.25-.25-.25-.43v-11.02c0-.19.21-.31.37-.22l14.35,8.28c.2.12.45-.03.45-.26v-5.37c0-.21-.11-.41-.3-.52L3.01,9c-.15-.09-.35-.09-.5,0l-2.26,1.31c-.15.09-.25.25-.25.43v20.47c0,.18.1.34.25.43l17.73,10.24c.15.09.35.09.5,0l14.89-8.6c.2-.12.2-.4,0-.52l-4.64-2.68c-.19-.11-.41-.11-.6,0l-9.61,5.55c-.15.09-.35.09-.5,0Z'/%3E%3Cpath d='M36.21,10.3L18.48.07c-.15-.09-.35-.09-.5,0l-9.37,5.41c-.2.12-.2.4,0,.52l4.6,2.66c.19.11.41.11.6,0l4.2-2.42c.15-.09.35-.09.5,0l12.36,7.13c.15.09.25.25.25.43v11.07c0,.21.11.41.3.52l4.6,2.65c.2.12.45-.03.45-.26V10.74c0-.18-.1-.34-.25-.43Z'/%3E%3Cpath d='M193.38,9.47c0,1.94-1.48,3.32-3.3,3.32s-3.31-1.39-3.31-3.32,1.49-3.31,3.31-3.31,3.3,1.39,3.3,3.31ZM192.92,9.47c0-1.68-1.26-2.88-2.84-2.88s-2.84,1.2-2.84,2.88,1.26,2.89,2.84,2.89,2.84-1.2,2.84-2.89ZM188.69,11.17v-3.51h1.61c.85,0,1.35.39,1.35,1.15,0,.53-.3.86-.67,1.02l.79,1.35h-.89l-.72-1.22h-.64v1.22h-.82ZM190.18,9.31c.46,0,.64-.16.64-.5s-.19-.49-.64-.49h-.67v.99h.67Z'/%3E%3Cpath d='M54.72,24.84v10.93h-5.4V6.1h12.26c7.02,0,11.1,3.2,11.1,9.39s-4.07,9.35-11.06,9.35h-6.9,0ZM61.12,20.52c4.07,0,6.11-1.66,6.11-5.03s-2.04-5.03-6.11-5.03h-6.4v10.06h6.4Z'/%3E%3Cpath d='M85.94,32.45c-1,2.41-3.66,3.78-7.02,3.78-4.11,0-7.11-2.29-7.11-6.11,0-4.24,3.32-5.98,7.61-6.48l6.32-.71v-1c0-2.58-1.58-3.82-3.99-3.82s-3.74,1.29-3.91,3.24h-5.11c.46-4.53,3.99-7.19,9.18-7.19,5.74,0,9.02,2.7,9.02,8.19v8.15c0,1.95.08,3.58.42,5.28h-5.11c-.21-1.16-.29-2.29-.29-3.32h0ZM85.73,27.58v-1.29l-4.7.54c-2.24.29-3.95.79-3.95,2.99,0,1.66,1.16,2.7,3.28,2.7,2.74,0,5.36-1.62,5.36-4.95h0Z'/%3E%3Cpath d='M90.39,14.66h5.4l5.86,15.92h.08l5.57-15.92h5.28l-8.23,21.49c-2,5.28-4.45,7.32-8.89,7.36-.71,0-1.7-.08-2.45-.21v-4.03c.62.13.96.13,1.41.13,2.16,0,3.07-.75,4.2-3.66l-8.23-21.07h0Z'/%3E%3Cpath d='M113.46,35.77V6.1h5.32v29.67h-5.32Z'/%3E%3Cpath d='M130.79,36.27c-6.23,0-10.68-4.2-10.68-11.05s4.45-11.05,10.68-11.05,10.68,4.24,10.68,11.05-4.45,11.05-10.68,11.05ZM130.79,32.32c3.41,0,5.36-2.66,5.36-7.11s-1.95-7.11-5.36-7.11-5.36,2.7-5.36,7.11,1.91,7.11,5.36,7.11Z'/%3E%3Cpath d='M156.19,32.45c-1,2.41-3.66,3.78-7.02,3.78-4.11,0-7.11-2.29-7.11-6.11,0-4.24,3.32-5.98,7.61-6.48l6.32-.71v-1c0-2.58-1.58-3.82-3.99-3.82s-3.74,1.29-3.91,3.24h-5.11c.46-4.53,3.99-7.19,9.19-7.19,5.74,0,9.02,2.7,9.02,8.19v8.15c0,1.95.08,3.58.42,5.28h-5.11c-.21-1.16-.29-2.29-.29-3.32h0ZM155.98,27.58v-1.29l-4.7.54c-2.24.29-3.95.79-3.95,2.99,0,1.66,1.16,2.7,3.28,2.7,2.74,0,5.36-1.62,5.36-4.95h0Z'/%3E%3Cpath d='M178.5,32.41c-1.04,2.12-3.58,3.87-6.78,3.87-5.53,0-9.31-4.49-9.31-11.05s3.78-11.05,9.31-11.05c3.28,0,5.69,1.83,6.69,3.95V6.1h5.32v29.67h-5.24v-3.37h0ZM178.55,24.84c0-4.11-1.95-6.78-5.32-6.78s-5.45,2.83-5.45,7.15,2,7.15,5.45,7.15,5.32-2.66,5.32-6.78v-.75h0Z'/%3E%3C/svg%3E");
 
   /* ---- Glass ----------------------------------------------------------------- */
   /* Frosted surfaces over a field of soft colour blobs (--cms-backdrop, pinned
@@ -967,43 +968,10 @@ body {
   border-color: var(--cms-glass-line);
 }
 
-/* Home (dashboard) and Profile (account) links above the collection groups
-   (admin.components.beforeNavLinks → src/components/NavHome). They reuse
-   Payload's nav__link markup, so row, hover and active styles below apply. */
-.nav-home {
-  width: 100%;
-  margin-bottom: 12px;
-  padding-bottom: 12px;
-  /* Hairline that separates the general links from the collection groups. */
-  border-bottom: 1px solid var(--theme-border-color);
-}
-
-/* Each link leads with a 16px line icon (house, person) drawn as a mask, like
-   the breadcrumb home glyph — muted until the row is hovered, focused or
-   current. */
-.nav-home .nav__link::before {
-  content: '';
-  flex: none;
-  width: 16px;
-  height: 16px;
-  margin-inline-end: 12px;
-  background-color: var(--cms-muted);
-  -webkit-mask: var(--cms-nav-icon) center / contain no-repeat;
-  mask: var(--cms-nav-icon) center / contain no-repeat;
-  transition: background-color var(--cms-dur) var(--cms-ease);
-}
-
-#nav-home {
-  --cms-nav-icon: var(--cms-icon-home);
-}
-
-#nav-account {
-  --cms-nav-icon: var(--cms-icon-user);
-}
-
-.nav-home .nav__link:is(:hover, :focus-visible, :has(.nav__link-indicator))::before {
-  background-color: var(--theme-text);
-}
+/* Home (dashboard) and Profile (account) sit in their own "General" group
+   above the collection groups (admin.components.beforeNavLinks →
+   src/components/NavHome, built on Payload's NavGroup), so they take the same
+   label, chevron and tree lines as every collection group. */
 
 .nav-group__toggle {
   align-items: center;
@@ -1175,47 +1143,42 @@ a.nav__link:is(:hover, :focus-visible):not(.active, :has(.nav__link-indicator)) 
   padding-bottom: 16px;
 }
 
-/* The secondary button's glass, in a custom component's clothes: no fill, the
-   sheen, the rim and a quiet ring. Hover tints rather than greys, and adds the
-   soft shadow; press drops the shadow. Colour is unchanged — it stays the plain
-   text colour, not a destructive red. Every state sets background-color rather
-   than the shorthand, so the sheen survives them. */
-.logout-button {
+/* Sidebar footer (src/components/LogoutButton): a red, round, icon-only log
+   out in the left corner and the theme pill (src/components/ThemePill) in the right. */
+.nav-footer {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  box-sizing: border-box;
+  justify-content: space-between;
+  gap: 12px;
   width: 100%;
-  padding: 8px 12px;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  white-space: nowrap;
-  text-decoration: none;
-  color: var(--theme-text);
-  background-color: transparent;
-  background-image: var(--cms-glass-sheen);
-  border: 1px solid var(--theme-elevation-200);
-  border-radius: var(--style-radius-m);
-  box-shadow: var(--cms-glass-rim);
+  /* A hairline above the footer row, in the pill's line colour. */
+  padding-top: 16px;
+  border-top: 1px solid var(--cms-glass-line);
+}
+
+/* Log out: a red icon in a round outline button, with the theme pill's own
+   ring colour and 34px height so the two read as a pair. Hover fills with a
+   faint red wash. --theme-error-* are re-indexed by Payload for dark mode. */
+.logout-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  color: var(--theme-error-500);
+  background: transparent;
+  border: 1px solid var(--cms-glass-line);
+  border-radius: 999px;
   transition:
-    background-color var(--cms-dur) var(--cms-ease),
-    border-color var(--cms-dur) var(--cms-ease),
-    box-shadow var(--cms-dur) var(--cms-ease);
+    color var(--cms-dur) var(--cms-ease),
+    background-color var(--cms-dur) var(--cms-ease);
 }
 
-.logout-button:hover {
-  text-decoration: none;
-  color: var(--theme-text);
-  background-color: var(--cms-glass-tint);
-  border-color: var(--theme-elevation-300);
-  box-shadow: var(--cms-glass-rim), var(--cms-shadow-sm);
-}
-
-.logout-button:active {
-  background-color: var(--cms-nav-hover);
-  box-shadow: var(--cms-glass-rim);
+.logout-button:is(:hover, :active) {
+  color: var(--theme-error-600);
+  background-color: var(--theme-error-50);
 }
 
 .logout-button:focus-visible {
@@ -2262,4 +2225,178 @@ html[data-theme='dark'] .confirmation-modal {
 .query-inspector__api-url a {
   overflow: visible;
   overflow-wrap: anywhere;
+}
+
+/* ---- Flat interior ------------------------------------------------------------- */
+/* Inside the admin (any page with .template-default — everything after login)
+   the glass goes flat: solid fills, plain hairline borders, no sheen, rim, blur,
+   drop shadows or colour blobs. Only the tokens change, so every surface above
+   follows. The login screen (.template-minimal) keeps its glass.
+   :root:has() outranks html[data-theme='dark'], and the --theme-elevation-*
+   values flip for dark mode on their own, so one block covers both themes.
+   Shadow tokens stay valid shadows rather than `none`, because several rules
+   list them together (rim, shadow). */
+:root:has(.template-default) {
+  --cms-flat-shadow: 0 0 0 0 transparent;
+
+  --cms-glass-chrome: var(--theme-elevation-0);
+  --cms-nav-active: var(--theme-elevation-100);
+  --cms-glass-sheen: none;
+  --cms-glass-sheen-soft: none;
+  --cms-glass-rim: var(--cms-flat-shadow);
+  --cms-glass-sheet: var(--theme-elevation-0);
+  --cms-glass-card: var(--theme-elevation-0);
+  --cms-glass-tint: var(--theme-elevation-50);
+  --cms-glass-border: var(--theme-border-color);
+  --cms-glass-line: var(--theme-border-color);
+  --cms-glass-shadow: var(--cms-flat-shadow);
+  --cms-glass-blur: none;
+  --cms-backdrop: none;
+
+  --cms-shadow-sm: var(--cms-flat-shadow);
+  --cms-shadow-md: var(--cms-flat-shadow);
+  --cms-shadow-lift: var(--cms-flat-shadow);
+}
+
+/* Confirm dialogs set their own glass tokens on the element. */
+:root:has(.template-default) .confirmation-modal {
+  --cms-dialog-fill: var(--theme-elevation-0);
+  --cms-dialog-sheen: none;
+  --cms-dialog-blur: none;
+  --cms-dialog-shadow: var(--cms-flat-shadow);
+}
+
+/* Scrims behind dialogs and drawers: dim only, no blur. */
+:root:has(.template-default) :is(.confirmation-modal, .drawer__blur-bg)::after {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* The sticky header bar takes the canvas colour, so the sheet sits on one
+   flat field; content scrolling under it is hidden by the opaque fill. */
+.template-default__wrap > .app-header .app-header__bg {
+  background: var(--cms-canvas, var(--theme-elevation-0));
+}
+
+/* Dashboard cards change colour on hover instead of lifting. */
+.dashboard__card-list .card--has-onclick:is(:hover, :focus-within) {
+  transform: none;
+}
+
+/* Sidebar: plain, no borders — no right edge, no frame around a hovered
+   group, no ring on the current link. Fills and the tree lines stay. */
+.template-default .nav {
+  border-inline-end: 0;
+}
+
+.nav-group:is(:hover, :focus-within) {
+  border-color: transparent;
+}
+
+.nav__link:is(.active, :has(.nav__link-indicator)) {
+  box-shadow: none;
+}
+
+/* Dashboard breadcrumb (Payload ≥3.9x modular dashboard): the last crumb is a
+   ReactSelect ("Dashboard ⌄") that keeps a form field's min-height and padding,
+   which stretched the breadcrumb pill to the full header height. Inside the
+   trail it sits on the same 20px line as every other crumb. */
+.step-nav .dashboard-breadcrumb-select .rs__control {
+  min-height: 0;
+  padding: 0;
+  line-height: 20px;
+}
+
+.step-nav .dashboard-breadcrumb-select :is(.rs__value-container, .rs__indicators) {
+  padding: 0;
+}
+
+.step-nav .dashboard-breadcrumb-select .rs__single-value {
+  margin: 0;
+  color: inherit;
+}
+
+.step-nav .dashboard-breadcrumb-select .rs__dropdown-indicator {
+  padding: 0 0 0 4px;
+}
+
+/* Dashboard sheet: the top gets the sheet's 24px plus the widget grid's own
+   offset above the first heading, but the bottom had nothing, so the last row
+   of cards sat ~7px from the edge. 36px here puts ~43px under the cards — the
+   same visual gap as from the top edge to the first heading's letters. */
+@media (min-width: 1025px) {
+  .template-default__wrap > .dashboard {
+    padding-bottom: 36px;
+  }
+}
+
+/* Payload wordmark at the top of the open sidebar, centred across the
+   sidebar's width on the toggle button's row. The toggle is the template's own
+   (.template-default__nav-toggler-*), not part of the nav, and has no component
+   slot — so the logo is a masked pseudo-element on it. Payload renders the
+   toggle *before* .template-default, not inside it, so the open state is read
+   from the toggle's own nav-toggler--is-open class.
+   The container is left unpositioned, so the logo is placed against the sticky
+   wrapper, which starts at the page's left edge: the sidebar's centre is then
+   --nav-width / 2, minus half the logo's 80px. Desktop only. */
+@media (min-width: 1025px) {
+  .template-default__nav-toggler-container:has(> .nav-toggler--is-open)::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--app-header-height) / 2 - 9px);
+    inset-inline-start: calc(var(--nav-width) / 2 - 40px);
+    width: 80px;
+    height: 18px;
+    background-color: var(--theme-text);
+    -webkit-mask: var(--cms-logo-payload) center / contain no-repeat;
+    mask: var(--cms-logo-payload) center / contain no-repeat;
+    pointer-events: none;
+  }
+}
+
+/* Theme pill: Automatic / Light / Dark as icon-only segments in one pill, the
+   same pill as the breadcrumb trail. The current choice takes the nav's active
+   fill. Labels come from Payload's own translations (title + aria-label). */
+.theme-pill {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--cms-glass-card);
+  border: 1px solid var(--cms-glass-line);
+  border-radius: 999px;
+}
+
+.theme-pill__option {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: var(--cms-muted);
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    color var(--cms-dur) var(--cms-ease),
+    background-color var(--cms-dur) var(--cms-ease);
+}
+
+.theme-pill__option svg {
+  width: 15px;
+  height: 15px;
+}
+
+.theme-pill__option:hover {
+  color: var(--theme-text);
+}
+
+.theme-pill__option[aria-pressed='true'] {
+  color: var(--theme-text);
+  background: var(--cms-nav-active);
+}
+
+.theme-pill__option:focus-visible {
+  outline: var(--accessibility-outline);
+  outline-offset: -2px;
 }
